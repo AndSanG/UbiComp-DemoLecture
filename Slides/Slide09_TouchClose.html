@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TouchClose — Captura de datos mediante sensores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   DESIGN TOKENS — UDLA institutional brand
+   =========================================== */
+:root {
+    --red: #C10230;
+    --red-soft: rgba(193,2,48,0.06);
+    --red-border: rgba(193,2,48,0.35);
+    --red-border-strong: rgba(193,2,48,0.5);
+    --ink: #1A1A1A;
+    --ink-soft: #3A3A3C;
+    --dim: #8A8D90;
+    --dim2: #6B6E72;
+    --line: #E4E3E1;
+    --panel: #F6F5F3;
+    --dashed: #C4C3C1;
+    --dark-bg: #17181A;
+    --dark-line: rgba(255,255,255,0.14);
+    --white: #ffffff;
+    --stage-bg: #0c0c0d;
+    --slide-bg: #ffffff;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Work Sans', system-ui, sans-serif;
+}
+
+.label,
+.mono-label {
+    font-family: 'Barlow Semi Condensed', system-ui, sans-serif;
+}
+
+.mono {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   =========================================== */
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+img, video, canvas, svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+@media print {
+    html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+    .deck-viewport { position: static; overflow: visible; background: #fff; }
+    .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+    .slide {
+        position: relative; display: block !important; visibility: visible !important;
+        opacity: 1 !important; pointer-events: auto !important;
+        width: 1920px; height: 1080px; break-after: page; page-break-after: always;
+    }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
+    .deck-controls { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+/* ===========================================
+   PER-SLIDE BACKGROUND (each slide sets its own)
+   =========================================== */
+.slide[data-bg="light"]  { background: #ffffff; color: var(--ink); }
+.slide[data-bg="red"]    { background: var(--red); color: #ffffff; }
+.slide[data-bg="dark"]   { background: var(--dark-bg); color: #ffffff; }
+
+/* ===========================================
+   CHROME — thin red top bar, eyebrow, counter,
+   footer course tag, logo. Injected by JS per slide.
+   =========================================== */
+.chrome-fg {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    font-family: 'Barlow Semi Condensed', system-ui, sans-serif;
+}
+.chrome-topbar {
+    position: absolute; top: 0; left: 0; right: 0; height: 9px; background: var(--red);
+}
+.chrome-eyebrow {
+    position: absolute; top: 57px; left: 84px;
+    font-size: 26px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.chrome-num {
+    position: absolute; top: 60px; right: 84px;
+    font-size: 21px; letter-spacing: 0.04em;
+}
+.chrome-footer {
+    position: absolute; bottom: 60px; left: 84px;
+    font-size: 21px; letter-spacing: 0.03em;
+}
+.chrome-logo {
+    position: absolute; bottom: 48px; right: 72px;
+    display: flex; align-items: center; justify-content: center;
+}
+.chrome-logo img { display: block; height: 60px; width: auto; }
+.chrome-logo-plate { background: #ffffff; padding: 15px 21px; }
+
+/* ===========================================
+   ENTRANCE ANIMATION — staggered reveal
+   Re-triggered every time a slide becomes active
+   =========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+}
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===========================================
+   SLIDE 01 — COVER (red bookend)
+   =========================================== */
+#s01 .slide-body { position: relative; z-index: 10; height: 100%; padding: 165px 144px 132px; display: flex; flex-direction: column; justify-content: center; }
+#s01 .kicker { font-size: 23px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 42px; }
+#s01 .title { font-size: 96px; font-weight: 700; line-height: 1.06; letter-spacing: -0.01em; max-width: 1380px; margin: 0 0 30px; }
+#s01 .subtitle { font-size: 32px; color: rgba(255,255,255,0.85); max-width: 960px; line-height: 1.5; margin: 0 0 84px; }
+#s01 .senses { display: flex; gap: 24px; }
+#s01 .sense { display: flex; flex-direction: column; align-items: flex-start; gap: 21px; padding: 30px; border: 1px solid rgba(255,255,255,0.35); border-radius: 6px; width: 270px; }
+#s01 .sense svg { color: #ffffff; }
+#s01 .sense .name { font-size: 21px; letter-spacing: 0.03em; color: #ffffff; font-weight: 600; }
+#s01 .sense .sub { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.75); }
+
+/* ===========================================
+   SLIDE 02 — HOOK
+   =========================================== */
+#s02 .slide-body { position: relative; z-index: 10; height: 100%; padding: 165px 180px 150px; display: flex; flex-direction: column; justify-content: center; }
+#s02 .statement { font-size: 75px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; max-width: 1440px; margin: 0 0 60px; color: var(--ink); }
+#s02 .statement .accent { color: var(--red); }
+#s02 .support { font-size: 29px; color: var(--ink-soft); line-height: 1.6; max-width: 1080px; margin: 0 0 60px; }
+#s02 .promise { font-size: 26px; color: var(--ink); border-left: 5px solid var(--red); padding-left: 27px; max-width: 960px; line-height: 1.6; font-weight: 500; }
+
+/* ===========================================
+   SLIDE 03 — BRIDGE
+   =========================================== */
+#s03 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
+#s03 .title { font-size: 57px; font-weight: 700; line-height: 1.2; max-width: 1230px; margin: 0 0 18px; }
+#s03 .sub { font-size: 26px; color: var(--ink-soft); max-width: 1020px; margin: 0 0 72px; }
+#s03 .roadmap { display: flex; gap: 30px; margin-bottom: 72px; }
+#s03 .stop { flex: 1; border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 33px; }
+#s03 .stop .tag { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--red); margin-bottom: 15px; }
+#s03 .stop .desc { font-size: 23px; color: var(--ink-soft); line-height: 1.5; }
+#s03 .arrow { display: flex; align-items: center; color: var(--red); font-size: 30px; }
+#s03 .footer-quote { font-size: 24px; color: var(--ink); border-top: 1px solid var(--line); padding-top: 33px; font-weight: 500; }
+
+/* ===========================================
+   SLIDE 04 — LA CADENA DE LA PERCEPCIÓN
+   =========================================== */
+#s04 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
+#s04 .title { font-size: 57px; font-weight: 700; margin: 0 0 21px; }
+#s04 .lede { font-size: 26px; color: var(--ink-soft); max-width: 1140px; line-height: 1.55; margin: 0 0 78px; }
+#s04 .chain { display: flex; align-items: stretch; gap: 0; margin-bottom: 60px; }
+#s04 .box { flex: 1; border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 27px 21px; text-align: center; display: flex; align-items: center; justify-content: center; }
+#s04 .box .t { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); line-height: 1.4; }
+#s04 .box.dim { border-style: dashed; background: #ffffff; }
+#s04 .box.dim .t { color: var(--dim); }
+#s04 .box.accent { border-color: var(--red); background: rgba(193,2,48,0.05); }
+#s04 .box.accent .t { color: var(--red); }
+#s04 .link { width: 51px; display: flex; align-items: center; justify-content: center; color: var(--dashed); font-size: 27px; flex-shrink: 0; }
+#s04 .callback { font-size: 27px; color: var(--ink); font-weight: 600; margin-bottom: auto; }
+#s04 .questions { display: flex; gap: 21px; margin-top: auto; }
+#s04 .q { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); border: 1px solid var(--red-border); border-radius: 30px; padding: 12px 24px; }
+
+/* ===========================================
+   SLIDE 05 — OBJETIVOS
+   =========================================== */
+#s05 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
+#s05 .title { font-size: 57px; font-weight: 700; margin: 0 0 72px; max-width: 1140px; }
+#s05 .items { display: flex; flex-direction: column; gap: 0; }
+#s05 .item { display: flex; gap: 42px; padding: 39px 0; border-top: 1px solid var(--line); align-items: flex-start; }
+#s05 .item:last-child { border-bottom: 1px solid var(--line); }
+#s05 .num { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 30px; font-weight: 700; color: var(--red); padding-top: 3px; flex-shrink: 0; width: 48px; }
+#s05 .desc { font-size: 30px; line-height: 1.5; color: var(--ink); max-width: 1320px; }
+
+/* ===========================================
+   SLIDE 06 — ESCENA 1 · TACTO (intro)
+   =========================================== */
+#s06 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; align-items: center; gap: 120px; }
+#s06 .left { flex: 1.1; }
+#s06 .part { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); margin-bottom: 33px; display: flex; align-items: center; gap: 21px; }
+#s06 .part svg { color: var(--red); }
+#s06 .title { font-size: 63px; font-weight: 700; line-height: 1.16; margin: 0 0 30px; max-width: 960px; color: var(--ink); }
+#s06 .sub { font-size: 29px; color: var(--ink-soft); line-height: 1.55; max-width: 840px; }
+#s06 .right { flex: 1; }
+#s06 .term { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 33px 36px; }
+#s06 .term-head { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.05em; color: var(--dim); margin-bottom: 24px; text-transform: uppercase; display: flex; align-items: center; }
+#s06 .term-line { font-family: 'IBM Plex Mono', monospace; font-size: 23px; color: var(--dim); line-height: 2; }
+#s06 .term-line.on { color: var(--red); font-weight: 500; }
+#s06 .touch-pad {
+    display: block;
+    width: 192px; height: 192px;
+    margin: 36px auto 0;
+    border-radius: 50%;
+    border: none;
+    background: var(--red);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    box-shadow: 0 24px 48px -12px rgba(193,2,48,0.5);
+    transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+#s06 .touch-pad:hover { background: #a40229; }
+#s06 .touch-pad:active,
+#s06 .touch-pad.is-active {
+    background: #22c55e;
+    box-shadow: 0 24px 48px -12px rgba(34,197,94,0.5);
+    transform: scale(0.95);
+}
+#s06 .touch-pad svg { width: 54px; height: 54px; }
+#s06 .touch-pad-label { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.04em; }
+
+/* ===========================================
+   SLIDE 07 — TOUCH PRINCIPLE
+   =========================================== */
+#s07 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; gap: 108px; align-items: center; }
+#s07 .title { font-size: 48px; font-weight: 700; margin: 0 0 42px; }
+#s07 .left { flex: 1.15; }
+#s07 .body { font-size: 29px; line-height: 1.65; color: var(--ink-soft); max-width: 840px; }
+#s07 .body b { color: var(--ink); font-weight: 600; }
+#s07 .right { flex: 1; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 48px; }
+#s07 .sig-label { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; color: var(--dim); text-transform: uppercase; margin-bottom: 12px; }
+#s07 .sig-value { font-size: 39px; color: var(--red); font-weight: 700; margin-bottom: 42px; }
+#s07 .wave { width: 100%; height: 105px; }
+#s07 .wave path { fill: none; stroke: var(--red); stroke-width: 3; }
+#s07 .wave-note { font-size: 21px; color: var(--dim); margin-top: 21px; line-height: 1.5; }
+
+/* ===========================================
+   SLIDE 08 — TOUCH TWIST (debounce)
+   =========================================== */
+#s08 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
+#s08 .row { display: flex; gap: 84px; flex: 1; }
+#s08 .col { flex: 1; }
+#s08 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 27px; }
+#s08 .apps { display: flex; flex-direction: column; gap: 21px; }
+#s08 .app { font-size: 29px; color: var(--ink); padding-bottom: 21px; border-bottom: 1px solid var(--line); }
+#s08 .twist { border-radius: 12px; padding: 39px 42px; background: var(--dark-bg); color: #ffffff; border-top: 6px solid var(--red); }
+#s08 .twist .h { color: var(--red); }
+#s08 .twist-title { font-size: 33px; font-weight: 700; margin: 0 0 18px; }
+#s08 .twist-body { font-size: 24px; line-height: 1.6; color: rgba(255,255,255,0.85); }
+
+/* ===========================================
+   SLIDE 09 — TOUCH CLOSE
+   =========================================== */
+#s09 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
+#s09 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 27px; }
+#s09 .alts { display: flex; gap: 24px; margin-bottom: 84px; }
+#s09 .alt { flex: 1; border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 27px 30px; font-size: 23px; color: var(--ink-soft); line-height: 1.5; }
+#s09 .alt b { color: var(--ink); display: block; margin-bottom: 9px; font-size: 23px; }
+#s09 .close { margin-top: auto; border-top: 1px solid var(--line); padding-top: 48px; }
+#s09 .chain-line { font-size: 26px; color: var(--red); margin-bottom: 18px; font-weight: 500; }
+#s09 .final { font-size: 39px; font-weight: 700; color: var(--ink); }
+
+/* ===========================================
+   SLIDE 10 — ESCENA 2 · DISTANCIA (intro)
+   =========================================== */
+#s10 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; align-items: center; gap: 120px; }
+#s10 .left { flex: 1.1; }
+#s10 .part { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); margin-bottom: 33px; display: flex; align-items: center; gap: 21px; }
+#s10 .part svg { color: var(--red); }
+#s10 .title { font-size: 63px; font-weight: 700; line-height: 1.16; margin: 0 0 30px; max-width: 960px; color: var(--ink); }
+#s10 .sub { font-size: 29px; color: var(--ink-soft); line-height: 1.55; max-width: 840px; }
+#s10 .right { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+#s10 .principle { border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 30px 33px; }
+#s10 .principle .n { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.04em; color: var(--dim); text-transform: uppercase; margin-bottom: 9px; }
+#s10 .principle .t { font-size: 27px; font-weight: 600; color: var(--ink); }
+
+/* ===========================================
+   SLIDE 11 — DISTANCE · TIME OF FLIGHT
+   =========================================== */
+#s11 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
+#s11 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 24px; }
+#s11 .title { font-size: 48px; font-weight: 700; margin: 0 0 33px; max-width: 1230px; }
+#s11 .body { font-size: 27px; line-height: 1.6; color: var(--ink-soft); max-width: 1140px; margin-bottom: 30px; }
+#s11 .code { background: var(--dark-bg); color: var(--red); border-radius: 9px; padding: 21px 27px; font-family: 'IBM Plex Mono', monospace; font-size: 24px; margin-bottom: 54px; display: inline-block; }
+#s11 .scale { margin-top: auto; border-top: 1px solid var(--line); padding-top: 42px; display: flex; gap: 36px; align-items: center; }
+#s11 .scale-tag { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.04em; color: var(--red); border: 1px solid var(--red-border-strong); border-radius: 30px; padding: 12px 24px; flex-shrink: 0; text-transform: uppercase; }
+#s11 .scale-body { font-size: 26px; line-height: 1.55; color: var(--ink); }
+#s11 .scale-body b { color: var(--ink); }
+#s11 .demo-row { margin-bottom: 42px; max-width: 1140px; }
+
+/* ===========================================
+   INTERACTIVE SENSOR DEMOS — shared components
+   Live buttons that simulate a sensor reading
+   during the lecture (touch toggle, distance sim)
+   =========================================== */
+.demo-btn {
+    font-family: 'Barlow Semi Condensed', system-ui, sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--red);
+    background: #ffffff;
+    border: 1px solid var(--red-border-strong);
+    border-radius: 30px;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.demo-btn:hover { background: var(--red); color: #ffffff; }
+.demo-btn:active { transform: scale(0.96); }
+.term-live-dot {
+    display: inline-block;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--red);
+    margin-left: 9px;
+    animation: demoPulse 1.6s ease-in-out infinite;
+}
+@keyframes demoPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.demo-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 9px;
+    padding: 24px 27px;
+}
+.demo-readout { display: flex; flex-direction: column; gap: 6px; }
+.demo-label { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); }
+.demo-value { font-size: 32px; font-weight: 700; color: var(--ink); font-family: 'IBM Plex Mono', monospace; transition: color 0.2s; }
+.demo-value.pulse { color: var(--red); }
+.demo-controls { display: flex; gap: 12px; }
+
+/* ===========================================
+   SLIDE 12 — DISTANCE · TRIANGULATION (key moment)
+   =========================================== */
+#s12 .slide-body { position: relative; z-index: 10; height: 100%; padding: 135px 144px 150px; display: flex; flex-direction: column; }
+#s12 .key-tag { display: inline-flex; align-items: center; gap: 12px; font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); border: 1px solid rgba(193,2,48,0.5); background: rgba(193,2,48,0.06); border-radius: 30px; padding: 12px 24px; margin-bottom: 36px; width: fit-content; }
+#s12 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 21px; }
+#s12 .title { font-size: 45px; font-weight: 700; margin: 0 0 27px; max-width: 1230px; }
+#s12 .body { font-size: 26px; line-height: 1.6; color: var(--ink-soft); max-width: 1140px; margin-bottom: 54px; }
+#s12 .insight { border-radius: 15px; padding: 45px 51px; margin-top: auto; background: var(--dark-bg); color: #ffffff; border-top: 6px solid var(--red); }
+#s12 .insight-quote { font-size: 35px; line-height: 1.5; font-weight: 600; margin-bottom: 21px; }
+#s12 .pins { display: flex; gap: 36px; margin-top: 24px; }
+#s12 .pin { flex: 1; font-size: 21px; color: rgba(255,255,255,0.85); border-left: 3px solid var(--red); padding-left: 21px; line-height: 1.5; }
+
+/* ===========================================
+   SLIDE 13 — DISTANCE · APPLICATION + CASE
+   =========================================== */
+#s13 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
+#s13 .row { display: flex; gap: 84px; flex: 1; }
+#s13 .col { flex: 1; }
+#s13 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 27px; }
+#s13 .apps { display: flex; flex-direction: column; gap: 21px; }
+#s13 .app { font-size: 27px; color: var(--ink); padding-bottom: 21px; border-bottom: 1px solid var(--line); }
+#s13 .case { border: 1px solid var(--line); background: var(--panel); border-radius: 15px; padding: 39px 42px; }
+#s13 .case .h { color: var(--red); }
+#s13 .case-title { font-size: 29px; font-weight: 700; margin: 0 0 18px; color: var(--ink); }
+#s13 .case-body { font-size: 23px; line-height: 1.6; color: var(--ink-soft); }
+#s13 .case-body b { color: var(--ink); }
+
+/* ===========================================
+   SLIDE 14 — DISTANCE CLOSE
+   =========================================== */
+#s14 .slide-body { position: relative; z-index: 10; height: 100%; padding: 165px 180px 150px; display: flex; flex-direction: column; justify-content: center; }
+#s14 .final { font-size: 66px; font-weight: 700; margin: 0 0 33px; color: var(--ink); }
+#s14 .keep { font-size: 30px; color: var(--ink-soft); line-height: 1.6; max-width: 1020px; }
+#s14 .keep b { color: var(--red); }
+
+/* ===========================================
+   SLIDE 15 — ESCENA 3 · ACELERÓMETRO (intro)
+   =========================================== */
+#s15 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; align-items: center; gap: 120px; }
+#s15 .left { flex: 1.1; }
+#s15 .part { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); margin-bottom: 33px; display: flex; align-items: center; gap: 21px; }
+#s15 .part svg { color: var(--red); }
+#s15 .title { font-size: 63px; font-weight: 700; line-height: 1.16; margin: 0 0 30px; max-width: 960px; color: var(--ink); }
+#s15 .sub { font-size: 29px; color: var(--ink-soft); line-height: 1.55; max-width: 840px; }
+#s15 .right { flex: 1; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 45px 48px; }
+#s15 .r-h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.04em; color: var(--dim); text-transform: uppercase; margin-bottom: 21px; }
+#s15 .r-body { font-size: 25px; line-height: 1.65; color: var(--ink-soft); }
+#s15 .r-body b { color: var(--ink); }
+
+/* ===========================================
+   SLIDE 16 — ACCEL SIGNAL TYPE
+   =========================================== */
+#s16 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
+#s16 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 27px; }
+#s16 .title { font-size: 45px; font-weight: 700; margin: 0 0 45px; max-width: 1230px; }
+#s16 .compare { display: flex; gap: 30px; margin-bottom: 72px; }
+#s16 .cmp { flex: 1; border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 33px 36px; }
+#s16 .cmp .chip { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 23px; font-weight: 600; color: var(--red); margin-bottom: 12px; }
+#s16 .cmp .out { font-size: 27px; font-weight: 600; margin-bottom: 12px; color: var(--ink); }
+#s16 .cmp .note { font-size: 21px; color: var(--dim2); line-height: 1.5; }
+#s16 .apps { display: flex; gap: 21px; margin-top: auto; }
+#s16 .app { flex: 1; font-size: 21px; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 21px; }
+
+/* ===========================================
+   SLIDE 17 — ACCEL TWIST (free fall)
+   =========================================== */
+#s17 .slide-body { position: relative; z-index: 10; height: 100%; padding: 150px 165px 150px; display: flex; flex-direction: column; justify-content: center; }
+#s17 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); margin-bottom: 30px; }
+#s17 .q { font-size: 51px; font-weight: 700; line-height: 1.25; max-width: 1230px; margin: 0 0 54px; color: var(--ink); }
+#s17 .ans { border-left: 5px solid var(--red); padding-left: 36px; }
+#s17 .ans-lead { font-size: 30px; font-weight: 600; color: var(--red); margin-bottom: 15px; }
+#s17 .ans-body { font-size: 26px; line-height: 1.65; color: var(--ink-soft); max-width: 1110px; }
+
+/* ===========================================
+   SLIDE 18 — ACCEL STORY (Nyquist)
+   =========================================== */
+#s18 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
+#s18 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 24px; }
+#s18 .title { font-size: 42px; font-weight: 700; margin: 0 0 30px; max-width: 1260px; color: var(--ink); }
+#s18 .body { font-size: 25px; line-height: 1.65; color: var(--ink-soft); max-width: 1200px; margin-bottom: 21px; }
+#s18 .body b { color: var(--red); }
+#s18 .spec-row { display: flex; gap: 24px; margin: 33px 0 45px; }
+#s18 .spec { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; color: var(--red); border: 1px solid var(--red-border); border-radius: 30px; padding: 12px 24px; }
+#s18 .close { margin-top: auto; border-top: 1px solid var(--line); padding-top: 39px; font-size: 33px; font-weight: 700; color: var(--ink); }
+
+/* ===========================================
+   SLIDE 19 — ESCENA 4 · GIROSCOPIO (intro)
+   =========================================== */
+#s19 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; align-items: center; gap: 120px; }
+#s19 .left { flex: 1.1; }
+#s19 .part { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); margin-bottom: 33px; display: flex; align-items: center; gap: 21px; }
+#s19 .part svg { color: var(--red); }
+#s19 .title { font-size: 60px; font-weight: 700; line-height: 1.18; margin: 0 0 30px; max-width: 960px; color: var(--ink); }
+#s19 .sub { font-size: 29px; color: var(--ink-soft); line-height: 1.55; max-width: 840px; }
+#s19 .right { flex: 1; text-align: center; }
+#s19 .same-chip { border: 1px dashed var(--dashed); border-radius: 15px; padding: 60px 42px; }
+#s19 .same-chip .n { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.04em; color: var(--dim); text-transform: uppercase; margin-bottom: 24px; }
+#s19 .same-chip .b { font-size: 30px; font-weight: 700; color: var(--red); }
+
+/* ===========================================
+   SLIDE 20 — GYRO SIGNAL (Coriolis)
+   =========================================== */
+#s20 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; gap: 96px; align-items: center; }
+#s20 .left { flex: 1.15; }
+#s20 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 24px; }
+#s20 .title { font-size: 45px; font-weight: 700; margin: 0 0 30px; color: var(--ink); }
+#s20 .body { font-size: 26px; line-height: 1.6; color: var(--ink-soft); max-width: 840px; margin-bottom: 42px; }
+#s20 .body b { color: var(--ink); }
+#s20 .apps { display: flex; flex-direction: column; gap: 15px; }
+#s20 .app { font-size: 23px; color: var(--ink-soft); }
+#s20 .right { flex: 1; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 45px; text-align: center; }
+#s20 .sig-label { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; color: var(--dim); text-transform: uppercase; margin-bottom: 12px; }
+#s20 .sig-value { font-size: 36px; color: var(--red); font-weight: 700; margin-bottom: 21px; }
+#s20 .sig-note { font-size: 21px; color: var(--dim); line-height: 1.5; }
+
+/* ===========================================
+   SLIDE 21 — GYRO CLIFFHANGER (drift)
+   =========================================== */
+#s21 .slide-body { position: relative; z-index: 10; height: 100%; padding: 135px 144px 150px; display: flex; flex-direction: column; }
+#s21 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); margin-bottom: 24px; }
+#s21 .title { font-size: 45px; font-weight: 700; line-height: 1.3; margin: 0 0 45px; max-width: 1260px; color: var(--ink); }
+#s21 .compare { display: flex; gap: 30px; margin-bottom: 48px; }
+#s21 .cmp { flex: 1; border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 30px 33px; }
+#s21 .cmp .n { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 23px; font-weight: 600; color: var(--red); margin-bottom: 12px; }
+#s21 .cmp .b { font-size: 23px; line-height: 1.5; color: var(--ink-soft); }
+#s21 .teaser { margin-top: auto; border-top: 1px solid var(--line); padding-top: 39px; display: flex; align-items: center; gap: 30px; }
+#s21 .teaser-tag { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); border: 1px solid var(--red-border-strong); border-radius: 30px; padding: 12px 24px; flex-shrink: 0; }
+#s21 .teaser-body { font-size: 26px; line-height: 1.5; color: var(--ink); }
+#s21 .teaser-body b { color: var(--ink); }
+
+/* ===========================================
+   SLIDE 22 — GYRO CLOSE (chain in chorus)
+   =========================================== */
+#s22 .slide-body { position: relative; z-index: 10; height: 100%; padding: 165px 180px 150px; display: flex; flex-direction: column; justify-content: center; }
+#s22 .final { font-size: 66px; font-weight: 700; margin: 0 0 48px; color: var(--ink); }
+#s22 .prompt { font-size: 30px; color: var(--red); line-height: 1.6; max-width: 1230px; margin-bottom: 30px; font-weight: 500; }
+#s22 .answer { font-size: 24px; color: var(--dim); }
+
+/* ===========================================
+   SLIDE 23 — INTERLUDIO (the one question)
+   =========================================== */
+#s23 .slide-body { position: relative; z-index: 10; height: 100%; padding: 135px 144px 150px; display: flex; flex-direction: column; }
+#s23 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 27px; text-align: center; }
+#s23 .q { font-size: 57px; font-weight: 700; text-align: center; margin: 0 0 72px; line-height: 1.3; color: var(--ink); }
+#s23 .q em { font-style: normal; color: var(--red); }
+#s23 .answers { display: flex; gap: 30px; margin-bottom: auto; }
+#s23 .ans { flex: 1; border: 1px solid var(--line); background: var(--panel); border-radius: 15px; padding: 39px 33px; }
+#s23 .ans .n { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 23px; font-weight: 600; letter-spacing: 0.04em; color: var(--red); text-transform: uppercase; margin-bottom: 18px; }
+#s23 .ans .b { font-size: 24px; line-height: 1.5; color: var(--ink-soft); }
+#s23 .final-line { text-align: center; font-size: 23px; color: var(--dim); padding-top: 54px; }
+
+/* ===========================================
+   SLIDE 24 — PAUSA ÉTICA (privacy)
+   =========================================== */
+#s24 .slide-body { position: relative; z-index: 10; height: 100%; padding: 165px 180px 150px; display: flex; flex-direction: column; justify-content: center; }
+#s24 .title { font-size: 54px; font-weight: 700; line-height: 1.25; max-width: 1230px; margin: 0 0 42px; color: var(--ink); }
+#s24 .body { font-size: 29px; line-height: 1.65; color: var(--ink-soft); max-width: 1140px; margin-bottom: 45px; }
+#s24 .tags { display: flex; gap: 21px; }
+#s24 .tag { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; color: var(--dim); border: 1px solid var(--line); border-radius: 30px; padding: 12px 24px; }
+
+/* ===========================================
+   SLIDE 25 — CIERRE (black bookend)
+   =========================================== */
+#s25 .slide-body { position: relative; z-index: 10; height: 100%; padding: 132px 144px 150px; display: flex; flex-direction: column; }
+#s25 .title { font-size: 48px; font-weight: 700; margin: 0 0 51px; color: #ffffff; }
+#s25 .items { display: flex; flex-direction: column; gap: 0; margin-bottom: auto; }
+#s25 .item { display: flex; gap: 36px; padding: 27px 0; border-top: 1px solid var(--dark-line); align-items: flex-start; }
+#s25 .item:last-child { border-bottom: 1px solid var(--dark-line); }
+#s25 .num { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 27px; font-weight: 700; color: #FF5C7A; padding-top: 3px; flex-shrink: 0; width: 42px; }
+#s25 .desc { font-size: 27px; line-height: 1.5; color: #ffffff; max-width: 1350px; }
+#s25 .forward { border-top: 1px solid var(--dark-line); padding-top: 39px; font-size: 23px; color: rgba(255,255,255,0.7); line-height: 1.6; max-width: 1380px; }
+
+/* ===========================================
+   SLIDE 26 — TABLA RESUMEN
+   =========================================== */
+#s26 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
+#s26 .title { font-size: 48px; font-weight: 700; margin: 0 0 54px; color: var(--ink); }
+#s26 table { width: 100%; border-collapse: collapse; }
+#s26 th { text-align: left; font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); padding: 0 30px 24px 0; border-bottom: 3px solid var(--red); }
+#s26 td { padding: 30px 30px 30px 0; border-bottom: 1px solid var(--line); font-size: 24px; color: var(--ink-soft); vertical-align: top; }
+#s26 td.sensor { color: var(--ink); font-weight: 600; font-size: 26px; }
+#s26 td .icon-cell { display: flex; align-items: center; gap: 18px; }
+#s26 td .icon-cell svg { color: var(--red); flex-shrink: 0; }
+
+/* ===========================================
+   DECK CONTROLS (outside the design system)
+   =========================================== */
+.deck-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(20,20,22,0.72);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px;
+    padding: 8px 10px;
+    font-family: 'Barlow Semi Condensed', system-ui, sans-serif;
+    color: #fff;
+}
+.deck-controls button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.deck-controls button:hover { background: rgba(255,255,255,0.14); }
+.deck-controls button:disabled { opacity: 0.3; cursor: default; }
+.deck-controls button:disabled:hover { background: transparent; }
+.deck-counter { font-size: 15px; letter-spacing: 0.04em; min-width: 58px; text-align: center; }
+.deck-progress {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    z-index: 999;
+}
+.deck-progress-fill {
+    height: 100%;
+    background: var(--red);
+    transition: width 0.4s var(--ease-out-expo);
+}
+
+/* ===========================================
+   INLINE EDITING
+   =========================================== */
+.edit-hotzone {
+    position: fixed; top: 0; left: 0;
+    width: 80px; height: 80px;
+    z-index: 10000;
+    cursor: pointer;
+}
+.edit-toggle {
+    position: fixed; top: 16px; left: 16px;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(20,20,22,0.78);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 10001;
+    cursor: pointer;
+}
+.edit-toggle.show,
+.edit-toggle.active { opacity: 1; pointer-events: auto; }
+.edit-toggle.active { background: var(--red); border-color: var(--red); }
+.edit-toolbar {
+    position: fixed; top: 16px; left: 64px;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(20,20,22,0.78);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: 'Barlow Semi Condensed', system-ui, sans-serif;
+    color: #fff;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 10001;
+}
+body.edit-mode .edit-toolbar { opacity: 1; pointer-events: auto; }
+.edit-toolbar button {
+    appearance: none; border: 1px solid rgba(255,255,255,0.25); background: transparent;
+    color: #fff; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-family: inherit; font-size: 13px;
+}
+.edit-toolbar button:hover { background: rgba(255,255,255,0.12); }
+body.edit-mode .slide.active [contenteditable="true"] {
+    outline: 1px dashed rgba(193,2,48,0.6);
+    outline-offset: 3px;
+    cursor: text;
+}
+.edit-toast {
+    position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%) translateY(10px);
+    background: rgba(20,20,22,0.88); color: #fff; border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px; padding: 8px 16px; font-family: 'Barlow Semi Condensed', system-ui, sans-serif;
+    font-size: 14px; letter-spacing: 0.02em; opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease; z-index: 10002;
+}
+.edit-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===========================================
+   STANDALONE FILE-TO-FILE NAV (dev/preview only)
+   =========================================== */
+.standalone-nav {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(20,20,22,0.72);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-family: 'Barlow Semi Condensed', system-ui, sans-serif;
+    color: #fff;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+}
+.standalone-nav a { color: #fff; text-decoration: none; opacity: 0.9; }
+.standalone-nav a:hover { opacity: 1; text-decoration: underline; }
+.standalone-nav .disabled { opacity: 0.3; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+<section class="slide active visible" id="s09" data-bg="light" data-eyebrow="Escena 1 · Tacto" data-num="9" data-theme="light">
+    <div class="slide-body">
+        <div class="h reveal">Alternativas</div>
+        <div class="alts">
+            <div class="alt reveal"><b>Interruptor mecánico</b>Más simple, inmune a la humedad, se desgasta con el uso.</div>
+            <div class="alt reveal"><b>Sensor resistivo</b>Funciona sin necesidad de un dedo conductor, pero es más lento.</div>
+            <div class="alt reveal"><b>Infrarrojo de proximidad</b>Ni siquiera hay que tocar el sensor.</div>
+        </div>
+        <div class="close">
+            <div class="chain-line reveal">Fenómeno: un dedo · Transductor: electrodo capacitivo · Señal: HIGH / LOW</div>
+            <div class="final reveal">Primer sentido adquirido.</div>
+        </div>
+    </div>
+</section>
+</main>
+</div>
+
+<nav class="standalone-nav">
+    <a href="Slide08_TouchTwist.html">&larr; Anterior</a>
+    <span>9 / 26</span>
+    <a href="Slide10_DistanceIntro.html">Siguiente &rarr;</a>
+</nav>
+
+<script>
+/* Chrome renderer — identical to the combined deck, pure JS, no external runtime */
+(function renderChrome() {
+    document.querySelectorAll('.slide').forEach((slide) => {
+        const eyebrow = slide.dataset.eyebrow || '';
+        const num = slide.dataset.num || '';
+        const theme = slide.dataset.theme || 'light';
+        const isDark = theme === 'dark';
+        const eyebrowColor = isDark ? '#ffffff' : 'var(--red)';
+        const dimColor = isDark ? 'rgba(255,255,255,0.75)' : 'var(--dim2)';
+        const chrome = document.createElement('div');
+        chrome.className = 'chrome-fg';
+        chrome.innerHTML = `
+            ${!isDark ? '<div class="chrome-topbar"></div>' : ''}
+            <div class="chrome-eyebrow" style="color:${eyebrowColor}">${eyebrow}</div>
+            <div class="chrome-num" style="color:${dimColor}">${num} / 26</div>
+            <div class="chrome-footer" style="color:${dimColor}">UNIDAD 2 &middot; COMPUTACI&Oacute;N UBICUA &middot; ISWZ2401</div>
+            <div class="chrome-logo">
+                ${isDark
+                    ? '<div class="chrome-logo-plate"><img src="LogoUDLA.png" alt="UDLA"></div>'
+                    : '<img src="LogoUDLA.png" alt="UDLA">'}
+            </div>
+        `;
+        slide.appendChild(chrome);
+    });
+})();
+
+/* Stage scale-to-fit, same fixed 16:9 mechanic as the combined deck */
+(function setupStageScale() {
+    const stage = document.getElementById('deckStage');
+    const scale = () => {
+        const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        const x = (window.innerWidth - 1920 * factor) / 2;
+        const y = (window.innerHeight - 1080 * factor) / 2;
+        stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+    };
+    scale();
+    window.addEventListener('resize', scale);
+})();
+
+/* One-time staggered reveal on load */
+(function revealOnLoad() {
+    document.querySelectorAll('.slide .reveal').forEach((el, i) => {
+        setTimeout(() => el.classList.add('show'), 60 + i * 70);
+    });
+})();
+
+/* File-to-file navigation: arrow keys move between the 26 standalone slides */
+(function initFileNav() {
+    const prevHref = "Slide08_TouchTwist.html";
+    const nextHref = "Slide10_DistanceIntro.html";
+    document.addEventListener('keydown', (e) => {
+        if (e.target.getAttribute && e.target.getAttribute('contenteditable') === 'true') return;
+        if ((e.key === 'ArrowRight' || e.key === ' ') && nextHref) { e.preventDefault(); window.location.href = nextHref; }
+        if (e.key === 'ArrowLeft' && prevHref) { e.preventDefault(); window.location.href = prevHref; }
+    });
+})();
+
+/* ===========================================
+   SENSOR DEMOS — live buttons that simulate a
+   reading during the lecture, no hardware needed.
+   =========================================== */
+(function initSensorDemos() {
+    // Slide 6 — touch: press-and-hold pad (mirrors a real capacitive sensor)
+    const touchPad = document.getElementById('touch-pad');
+    const touchLog = document.getElementById('touchLog');
+    let padTouched = false;
+    if (touchPad && touchLog) {
+        const appendLog = (state) => {
+            const line = document.createElement('div');
+            line.className = 'term-line' + (state ? ' on' : '');
+            line.textContent = `Sensor state: ${state ? 'Touched!' : 'Not touched'}`;
+            touchLog.appendChild(line);
+            while (touchLog.children.length > 4) {
+                touchLog.removeChild(touchLog.firstChild);
+            }
+        };
+        const press = () => {
+            if (padTouched) return;
+            padTouched = true;
+            touchPad.classList.add('is-active');
+            appendLog(true);
+        };
+        const release = () => {
+            if (!padTouched) return;
+            padTouched = false;
+            touchPad.classList.remove('is-active');
+            appendLog(false);
+        };
+        touchPad.addEventListener('pointerdown', (e) => { e.preventDefault(); press(); });
+        touchPad.addEventListener('pointerup', release);
+        touchPad.addEventListener('pointerleave', release);
+        touchPad.addEventListener('pointercancel', release);
+        // Keyboard activation (Enter/Space) fires 'click' with detail 0, not pointer events
+        touchPad.addEventListener('click', (e) => {
+            if (e.detail !== 0) return;
+            press();
+            setTimeout(release, 350);
+        });
+    }
+
+    // Slide 11 — distance: near/far buttons move a live cm readout
+    const distValue = document.getElementById('distValue');
+    const nearBtn = document.getElementById('distNearBtn');
+    const farBtn = document.getElementById('distFarBtn');
+    let distanceCm = 32;
+    const renderDistance = () => {
+        distValue.textContent = `${distanceCm} cm`;
+        distValue.classList.add('pulse');
+        clearTimeout(renderDistance._t);
+        renderDistance._t = setTimeout(() => distValue.classList.remove('pulse'), 300);
+    };
+    if (distValue && nearBtn && farBtn) {
+        nearBtn.addEventListener('click', () => {
+            distanceCm = Math.max(2, distanceCm - (10 + Math.floor(Math.random() * 15)));
+            renderDistance();
+        });
+        farBtn.addEventListener('click', () => {
+            distanceCm = Math.min(400, distanceCm + (10 + Math.floor(Math.random() * 15)));
+            renderDistance();
+        });
+    }
+})();
+</script>
+</body>
+</html>
