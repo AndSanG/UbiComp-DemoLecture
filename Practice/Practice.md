@@ -1,7 +1,7 @@
 # Instructivo de práctica: captura de datos con sensores
 
-**Basado en:** `Lecture.md` y los sketches `Practice_Touch/`, `Practice_Distancia/`, `Practice_Distancia_Analogica/`, `Practice_IMU/` · **Curso:** Computación Ubicua (ISWZ2401), Unidad 2
-**Objetivo de la práctica:** cablear y leer, uno a la vez, los cuatro sensores de la sesión (touch, distancia por ultrasonido, distancia por triangulación óptica analógica, y el IMU, la unidad de medición inercial que combina acelerómetro y giroscopio en un solo chip), verificando en el monitor serial el tipo de señal y el comportamiento descrito en la clase.
+**Basado en:** `Lecture.md` y los sketches `Practice_Touch/`, `Practice_Distancia/`, `Practice_IMU/` · **Curso:** Computación Ubicua (ISWZ2401), Unidad 2
+**Objetivo de la práctica:** cablear y leer, uno a la vez, tres de los cuatro sensores de la sesión (touch, distancia por ultrasonido, y el IMU, la unidad de medición inercial que combina acelerómetro y giroscopio en un solo chip), verificando en el monitor serial el tipo de señal y el comportamiento descrito en la clase.
 
 ---
 
@@ -10,7 +10,6 @@
 - Arduino Nano 33 IoT
 - Módulo touch TTP223
 - Sensor de distancia ultrasónico HC-SR04P
-- Sensor de distancia infrarrojo Sharp GP2Y0E03 (4-50 cm, salida analógica y digital I2C simultáneas)
 - Módulo IMU MPU-6050 (acelerómetro + giroscopio)
 - Cables jumper macho-macho / macho-hembra según el módulo
 - Protoboard (opcional, facilita el cableado)
@@ -21,7 +20,7 @@
 1. Instalar el **Arduino IDE** (o tenerlo ya instalado desde la Sesión 16).
 2. En **Herramientas > Placa**, tener instalado el paquete de la placa **Arduino Nano 33 IoT** (Arduino SAMD Boards) y seleccionarla.
 3. En **Herramientas > Puerto**, seleccionar el puerto correspondiente una vez conectada la placa por USB.
-4. Instalar, desde el **Gestor de Librerías** (`Herramientas > Administrar Bibliotecas`), las siguientes librerías (solo necesarias para la Etapa 4, el IMU):
+4. Instalar, desde el **Gestor de Librerías** (`Herramientas > Administrar Bibliotecas`), las siguientes librerías (solo necesarias para la Etapa 3, el IMU):
    - `Adafruit MPU6050`
    - `Adafruit Unified Sensor`
    - `Adafruit BusIO`
@@ -29,16 +28,15 @@
 
 ## Importante: cómo usar los sketches
 
-El código está dividido en **cuatro sketches independientes**, uno por sensor, cada uno en su propia carpeta (convención estándar del Arduino IDE: la carpeta y el archivo `.ino` deben llamarse igual):
+El código está dividido en **tres sketches independientes**, uno por sensor, cada uno en su propia carpeta (convención estándar del Arduino IDE: la carpeta y el archivo `.ino` deben llamarse igual):
 
 - `Practice_Touch/Practice_Touch.ino`
 - `Practice_Distancia/Practice_Distancia.ino`
-- `Practice_Distancia_Analogica/Practice_Distancia_Analogica.ino`
 - `Practice_IMU/Practice_IMU.ino`
 
 Cada uno se abre y se sube a la placa por separado; no hay que comentar ni borrar nada de otro sensor para compilar uno solo.
 
-Se recomienda avanzar en el mismo orden en que aparecen arriba y en `Lecture.md`: touch, luego las dos variantes de distancia, luego IMU. Es el orden de menor a mayor complejidad de cableado y de señal (digital simple → temporización digital → analógica → bus I2C).
+Se recomienda avanzar en el mismo orden en que aparecen arriba y en `Lecture.md`: touch, luego distancia, luego IMU. Es el orden de menor a mayor complejidad de cableado y de señal (digital simple → temporización digital → bus I2C).
 
 ---
 
@@ -126,43 +124,7 @@ Dos detalles importantes, ambos ya reflejados en `Practice_Distancia.ino`:
 
 ---
 
-## Etapa 3: Distancia analógica (Sharp GP2Y0E03)
-
-Este sensor mide la misma magnitud que el de la Etapa 2 (distancia al objeto más cercano), pero con un principio físico distinto: **triangulación óptica** en vez de tiempo de vuelo. Ver `Lecture.md` para el detalle del principio. Esta etapa solo cablea su **salida analógica** (pin Vout); el mismo sensor también entrega el dato ya digitalizado por I2C, pero esa parte queda fuera de esta práctica.
-
-### Cableado
-
-| Pin del módulo | Pin en el Nano 33 IoT | Qué hace ese pin                                                                                     | Nota                                            |
-| --------------- | ----------------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| VCC              | 3.3V                     | Alimenta el emisor infrarrojo y la electrónica interna del sensor.                                       |                                                     |
-| GND              | GND                      | Referencia de tierra común entre el sensor y la placa.                                                   |                                                     |
-| Vout             | A0                       | Salida **analógica**: un voltaje continuo que varía con la distancia detectada. Es un pin de **entrada** para la placa. | Coincide con `SENSOR_PIN` en el código             |
-
-### Pasos
-
-1. Abrir `Practice_Distancia_Analogica/Practice_Distancia_Analogica.ino` en el Arduino IDE.
-2. Compilar y subir a la placa.
-3. Abrir el Monitor Serial a **115200 baudios**.
-4. Acercar y alejar un objeto frente al sensor, dentro de su rango (4-50 cm), observando cómo cambian el conteo crudo del ADC y el voltaje calculado.
-
-### Comportamiento esperado
-
-```
-Sharp GP2Y0E03 (analog) initialized.
-Raw ADC: 412 | Voltage: 1.328 V
-Raw ADC: 287 | Voltage: 0.925 V
-Raw ADC: 601 | Voltage: 1.938 V
-```
-
-### Verificación de comprensión
-
-- El código **no** convierte el voltaje a centímetros: solo imprime el conteo crudo del ADC (0-1023) y el voltaje equivalente (`voltage = rawReading * (3.3 / 1023)`). Convertir ese voltaje a una distancia exacta requiere la curva de calibración específica del fabricante, que no es una fórmula simple y queda fuera del alcance de esta práctica.
-- Este es, de los cuatro sensores de la práctica, el que mejor ilustra la diferencia entre señal analógica y digital descrita en `Lecture.md`: el mismo GP2Y0E03, midiendo la misma distancia en el mismo instante, también podría leerse por I2C como un valor ya digitalizado. Aquí solo se cableó el lado analógico a propósito, para ver ese voltaje "crudo" antes de cualquier conversión.
-- Comparar el comportamiento de este sensor con el de la Etapa 2 frente al mismo objeto: ambos miden distancia, pero uno mide un **tiempo** (HC-SR04P) y el otro mide un **voltaje** (GP2Y0E03); son dos principios físicos distintos resolviendo la misma pregunta.
-
----
-
-## Etapa 4: IMU, acelerómetro y giroscopio (MPU-6050)
+## Etapa 3: IMU, acelerómetro y giroscopio (MPU-6050)
 
 ### Cableado
 
@@ -210,9 +172,8 @@ Si en cambio aparece repetidamente `Failed to find MPU6050 chip`, revisar primer
 | El sketch no compila                                 | Se abrió la carpeta equivocada, o el nombre del `.ino` no coincide con el de su carpeta |
 | El touch nunca cambia de estado                      | VCC/GND invertidos, o el pin de salida no está en D2                             |
 | La distancia marca 0 o un valor fijo que no cambia   | Trig/Echo invertidos, o el sensor alimentado a un voltaje distinto al esperado   |
-| El voltaje analógico del GP2Y0E03 no cambia o marca ~0V | Vout conectado a un pin que no es A0, o VCC/GND invertidos                    |
 | `Failed to find MPU6050 chip`                        | SDA/SCL invertidos, o falta alguna de las tres librerías de Adafruit             |
 
 ## Cierre de la práctica
 
-Al terminar las cuatro etapas, cada estudiante debería poder señalar, para cada sensor probado, el tipo de señal (digital on/off, temporización digital, analógica, o bus I2C) sin mirar el código, solo por lo que observó en el Monitor Serial. Esta misma habilidad es la que se evalúa de forma práctica en la Sesión 30 (ver `Test.md`), y la que se usa en la Sesión 24 para llevar estas lecturas a Python.
+Al terminar las tres etapas, cada estudiante debería poder señalar, para cada sensor probado, el tipo de señal (digital on/off, temporización digital, o bus I2C) sin mirar el código, solo por lo que observó en el Monitor Serial. Esta misma habilidad es la que se evalúa de forma práctica en la Sesión 30 (ver `Test.md`), y la que se usa en la Sesión 24 para llevar estas lecturas a Python.
