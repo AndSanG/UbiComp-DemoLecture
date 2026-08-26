@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap');
+    * { box-sizing: border-box; }
+    body { margin:0; width:1280px; height:720px; overflow:hidden; position:relative; font-family:'Work Sans', system-ui, sans-serif; background:#ffffff; color:#1A1A1A; }
+    .label { font-family:'Barlow Semi Condensed', system-ui, sans-serif; }
+    .slide { position:relative; z-index:10; height:100%; padding: 96px 96px 100px; display:flex; flex-direction:column; }
+    .row { display:flex; gap:56px; flex:1; }
+    .col { flex:1; }
+    .h { font-family:'Barlow Semi Condensed', system-ui, sans-serif; font-size:16px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:#8A8D90; margin-bottom:18px; }
+    .apps { display:flex; flex-direction:column; gap:14px; }
+    .app { font-size:18px; color:#1A1A1A; padding-bottom:14px; border-bottom:1px solid #E4E3E1; }
+    .case { border:1px solid #E4E3E1; background:#F6F5F3; border-radius:10px; padding:26px 28px; }
+    .case .h { color:#C10230; }
+    .case-title { font-size:19px; font-weight:700; margin:0 0 12px; color:#1A1A1A; }
+    .case-body { font-size:15.5px; line-height:1.6; color:#3A3A3C; }
+    .case-body b { color:#1A1A1A; }
+  </style>
+</helmet>
+<dc-import name="Chrome" eyebrow="ESCENA 2 &middot; DISTANCIA" slide-num="13" slide-total="26" theme="light" hint-size="1280px,720px"></dc-import>
+<div class="slide">
+  <div class="row">
+    <div class="col">
+      <div class="h">Aplicaci&oacute;n real</div>
+      <div class="apps">
+        <div class="app">Sensores de estacionamiento</div>
+        <div class="app">Evasi&oacute;n de obst&aacute;culos en rob&oacute;tica</div>
+        <div class="app">Medici&oacute;n de nivel de l&iacute;quidos</div>
+        <div class="app">Grifos autom&aacute;ticos</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="case">
+        <div class="h">Caso real</div>
+        <div class="case-title">Monitoreo de una caja de engranajes de aerogenerador</div>
+        <div class="case-body">Elegir entre los ADC <b>AD7606</b> y <b>AD7771</b> para distintos grupos de canales de sensores, seg&uacute;n qu&eacute; tan r&aacute;pido y qu&eacute; tan preciso necesitaba ser cada canal. Elegir un sensor de distancia para un proyecto de clase es la misma pregunta, en miniatura: precisi&oacute;n, costo, o condiciones ambientales espec&iacute;ficas.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

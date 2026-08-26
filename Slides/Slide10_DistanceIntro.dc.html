@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap');
+    * { box-sizing: border-box; }
+    body { margin:0; width:1280px; height:720px; overflow:hidden; position:relative; font-family:'Work Sans', system-ui, sans-serif; background:#ffffff; color:#1A1A1A; }
+    .label { font-family:'Barlow Semi Condensed', system-ui, sans-serif; }
+    .slide { position:relative; z-index:10; height:100%; padding: 96px 96px 100px; display:flex; align-items:center; gap:80px; }
+    .left { flex:1.1; }
+    .part { font-family:'Barlow Semi Condensed', system-ui, sans-serif; font-size:17px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:#C10230; margin-bottom:22px; display:flex; align-items:center; gap:14px; }
+    .part svg { color:#C10230; }
+    .title { font-size:42px; font-weight:700; line-height:1.16; margin:0 0 20px; max-width:640px; color:#1A1A1A; }
+    .sub { font-size:19px; color:#3A3A3C; line-height:1.55; max-width:560px; }
+    .right { flex:1; display:flex; flex-direction:column; gap:16px; }
+    .principle { border:1px solid #E4E3E1; background:#F6F5F3; border-radius:6px; padding:20px 22px; }
+    .principle .n { font-family:'Barlow Semi Condensed', system-ui, sans-serif; font-size:14px; font-weight:600; letter-spacing:0.04em; color:#8A8D90; text-transform:uppercase; margin-bottom:6px; }
+    .principle .t { font-size:18px; font-weight:600; color:#1A1A1A; }
+  </style>
+</helmet>
+<dc-import name="Chrome" eyebrow="ESCENA 2 &middot; DISTANCIA" slide-num="10" slide-total="26" theme="light" hint-size="1280px,720px"></dc-import>
+<div class="slide">
+  <div class="left">
+    <div class="part">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="3.5" cy="12" r="1.4" fill="currentColor" stroke="none"></circle><path d="M7 8.5a5 5 0 0 1 0 7" opacity="0.9"></path><path d="M10 5.5a9 9 0 0 1 0 13" opacity="0.5"></path><rect x="17" y="7.5" width="4" height="9" rx="0.6"></rect></svg>
+      SENSOR_02 &middot; HC-SR04P + GP2Y0E03
+    </div>
+    <h2 class="title">Distancia: dos principios, un mismo resultado</h2>
+    <p class="sub">No hay una sola manera de resolverlo. Hay al menos dos principios f&iacute;sicos distintos que llegan al mismo n&uacute;mero.</p>
+  </div>
+  <div class="right">
+    <div class="principle">
+      <div class="n">Principio 1</div>
+      <div class="t">Tiempo de vuelo (ultrasonido)</div>
+    </div>
+    <div class="principle">
+      <div class="n">Principio 2</div>
+      <div class="t">Triangulaci&oacute;n &oacute;ptica (infrarrojo)</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap');
+    * { box-sizing: border-box; }
+    body { margin:0; width:1280px; height:720px; overflow:hidden; position:relative; font-family:'Work Sans', system-ui, sans-serif; background:#ffffff; color:#1A1A1A; }
+    .label { font-family:'Barlow Semi Condensed', system-ui, sans-serif; }
+    .slide { position:relative; z-index:10; height:100%; padding: 96px 96px 100px; display:flex; flex-direction:column; }
+    .h { font-family:'Barlow Semi Condensed', system-ui, sans-serif; font-size:16px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:#8A8D90; margin-bottom:18px; }
+    .alts { display:flex; gap:16px; margin-bottom:56px; }
+    .alt { flex:1; border:1px solid #E4E3E1; background:#F6F5F3; border-radius:6px; padding:18px 20px; font-size:15px; color:#3A3A3C; line-height:1.5; }
+    .alt b { color:#1A1A1A; display:block; margin-bottom:6px; font-size:15.5px; }
+    .close { margin-top:auto; border-top:1px solid #E4E3E1; padding-top:32px; }
+    .chain-line { font-size:17px; color:#C10230; margin-bottom:12px; font-weight:500; }
+    .final { font-size:26px; font-weight:700; color:#1A1A1A; }
+  </style>
+</helmet>
+<dc-import name="Chrome" eyebrow="ESCENA 1 &middot; TACTO" slide-num="9" slide-total="26" theme="light" hint-size="1280px,720px"></dc-import>
+<div class="slide">
+  <div class="h">Alternativas</div>
+  <div class="alts">
+    <div class="alt"><b>Interruptor mec&aacute;nico</b>M&aacute;s simple, inmune a la humedad, se desgasta con el uso.</div>
+    <div class="alt"><b>Sensor resistivo</b>Funciona sin necesidad de un dedo conductor, pero es m&aacute;s lento.</div>
+    <div class="alt"><b>Infrarrojo de proximidad</b>Ni siquiera hay que tocar el sensor.</div>
+  </div>
+  <div class="close">
+    <div class="chain-line">Fen&oacute;meno: un dedo &middot; Transductor: electrodo capacitivo &middot; Se&ntilde;al: HIGH / LOW</div>
+    <div class="final">Primer sentido adquirido.</div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

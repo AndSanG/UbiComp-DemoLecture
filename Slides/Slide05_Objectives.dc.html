@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap');
+    * { box-sizing: border-box; }
+    body { margin:0; width:1280px; height:720px; overflow:hidden; position:relative; font-family:'Work Sans', system-ui, sans-serif; background:#ffffff; color:#1A1A1A; }
+    .label { font-family:'Barlow Semi Condensed', system-ui, sans-serif; }
+    .slide { position:relative; z-index:10; height:100%; padding: 96px 96px 100px; display:flex; flex-direction:column; }
+    .title { font-size:38px; font-weight:700; margin:0 0 48px; max-width:760px; }
+    .items { display:flex; flex-direction:column; gap:0; }
+    .item { display:flex; gap:28px; padding:26px 0; border-top:1px solid #E4E3E1; align-items:flex-start; }
+    .item:last-child { border-bottom:1px solid #E4E3E1; }
+    .num { font-family:'Barlow Semi Condensed', system-ui, sans-serif; font-size:20px; font-weight:700; color:#C10230; padding-top:2px; flex-shrink:0; width:32px; }
+    .desc { font-size:20px; line-height:1.5; color:#1A1A1A; max-width:880px; }
+  </style>
+</helmet>
+<dc-import name="Chrome" eyebrow="OBJETIVOS" slide-num="5" slide-total="26" theme="light" hint-size="1280px,720px"></dc-import>
+<div class="slide">
+  <h2 class="title">Al final de esta hora, van a poder&hellip;</h2>
+  <div class="items">
+    <div class="item">
+      <div class="num">01</div>
+      <div class="desc">Mirar un sensor que nunca han visto y adivinar, solo por c&oacute;mo funciona f&iacute;sicamente, qu&eacute; tipo de se&ntilde;al entrega.</div>
+    </div>
+    <div class="item">
+      <div class="num">02</div>
+      <div class="desc">Explicar qu&eacute; mide cada uno de los cuatro sensores de hoy, con una aplicaci&oacute;n real en la mano.</div>
+    </div>
+    <div class="item">
+      <div class="num">03</div>
+      <div class="desc">Leer, en la pantalla, el chorro de n&uacute;meros que sale de la placa, y decir qu&eacute; significa cada uno.</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

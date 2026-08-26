@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap');
+    * { box-sizing: border-box; }
+    body { margin:0; width:1280px; height:720px; overflow:hidden; position:relative; font-family:'Work Sans', system-ui, sans-serif; background:#ffffff; color:#1A1A1A; }
+    .label { font-family:'Barlow Semi Condensed', system-ui, sans-serif; }
+    .slide { position:relative; z-index:10; height:100%; padding: 96px 96px 100px; display:flex; flex-direction:column; }
+    .h { font-family:'Barlow Semi Condensed', system-ui, sans-serif; font-size:16px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:#8A8D90; margin-bottom:16px; }
+    .title { font-size:28px; font-weight:700; margin:0 0 20px; max-width:840px; color:#1A1A1A; }
+    .body { font-size:16.5px; line-height:1.65; color:#3A3A3C; max-width:800px; margin-bottom:14px; }
+    .body b { color:#C10230; }
+    .spec-row { display:flex; gap:16px; margin:22px 0 30px; }
+    .spec { font-family:'Barlow Semi Condensed', system-ui, sans-serif; font-size:14px; font-weight:600; color:#C10230; border:1px solid rgba(193,2,48,0.35); border-radius:20px; padding:8px 16px; }
+    .close { margin-top:auto; border-top:1px solid #E4E3E1; padding-top:26px; font-size:22px; font-weight:700; color:#1A1A1A; }
+  </style>
+</helmet>
+<dc-import name="Chrome" eyebrow="ESCENA 3 &middot; ACELER&Oacute;METRO" slide-num="18" slide-total="26" theme="light" hint-size="1280px,720px"></dc-import>
+<div class="slide">
+  <div class="h">Caso real</div>
+  <h2 class="title">Vibraci&oacute;n de una caja de engranajes, y el teorema de Nyquist</h2>
+  <p class="body">El mismo proyecto del aerogenerador captur&oacute; vibraci&oacute;n entre 0.5&nbsp;Hz y 20&nbsp;kHz con un aceler&oacute;metro de tres ejes. Nyquist exige muestrear al menos al doble de la frecuencia m&aacute;s alta de inter&eacute;s.</p>
+  <div class="spec-row">
+    <div class="spec">20 kHz de inter&eacute;s</div>
+    <div class="spec">ADC de 16 bits</div>
+    <div class="spec">200 kSPS</div>
+  </div>
+  <p class="body">Un ADC m&aacute;s lento no habr&iacute;a fallado de forma obvia: habr&iacute;a entregado un n&uacute;mero, tranquilamente, pero ese n&uacute;mero habr&iacute;a representado una vibraci&oacute;n falsa, m&aacute;s baja de lo real. Ese fen&oacute;meno se llama <b>aliasing</b>.</p>
+  <div class="close">Tercer sentido adquirido, con una advertencia: este sentido, solo, puede confundirse a s&iacute; mismo.</div>
+</div>
+</x-dc>
+</body>
+</html>

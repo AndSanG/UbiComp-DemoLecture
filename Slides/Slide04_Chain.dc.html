@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap');
+    * { box-sizing: border-box; }
+    body { margin:0; width:1280px; height:720px; overflow:hidden; position:relative; font-family:'Work Sans', system-ui, sans-serif; background:#ffffff; color:#1A1A1A; }
+    .label { font-family:'Barlow Semi Condensed', system-ui, sans-serif; }
+    .slide { position:relative; z-index:10; height:100%; padding: 96px 96px 100px; display:flex; flex-direction:column; }
+    .title { font-size:38px; font-weight:700; margin:0 0 14px; }
+    .lede { font-size:17px; color:#3A3A3C; max-width:760px; line-height:1.55; margin:0 0 52px; }
+    .chain { display:flex; align-items:stretch; gap:0; margin-bottom:40px; }
+    .box { flex:1; border:1px solid #E4E3E1; background:#F6F5F3; border-radius:6px; padding:18px 14px; text-align:center; display:flex; align-items:center; justify-content:center; }
+    .box .t { font-family:'Barlow Semi Condensed', system-ui, sans-serif; font-size:14px; font-weight:600; letter-spacing:0.02em; text-transform:uppercase; color:#1A1A1A; line-height:1.4; }
+    .box.dim { border-style:dashed; background:#ffffff; }
+    .box.dim .t { color:#8A8D90; }
+    .box.accent { border-color:#C10230; background:rgba(193,2,48,0.05); }
+    .box.accent .t { color:#C10230; }
+    .link { width:34px; display:flex; align-items:center; justify-content:center; color:#C4C3C1; font-size:18px; flex-shrink:0; }
+    .callback { font-size:18px; color:#1A1A1A; font-weight:600; margin-bottom:auto; }
+    .questions { display:flex; gap:14px; margin-top:auto; }
+    .q { font-family:'Barlow Semi Condensed', system-ui, sans-serif; font-size:14px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:#C10230; border:1px solid rgba(193,2,48,0.35); border-radius:20px; padding:8px 16px; }
+  </style>
+</helmet>
+<dc-import name="Chrome" eyebrow="LA CADENA DE LA PERCEPCI&Oacute;N" slide-num="4" slide-total="26" theme="light" hint-size="1280px,720px"></dc-import>
+<div class="slide">
+  <h2 class="title">Un toque, contado como f&iacute;sica pura</h2>
+  <p class="lede">La cadena por la que un fen&oacute;meno f&iacute;sico pasa para convertirse en algo que la placa entiende es siempre la misma, sin importar el sensor.</p>
+  <div class="chain">
+    <div class="box accent"><div class="t">Fen&oacute;meno<br>f&iacute;sico</div></div>
+    <div class="link">&rarr;</div>
+    <div class="box"><div class="t">Transductor</div></div>
+    <div class="link">&rarr;</div>
+    <div class="box"><div class="t">Se&ntilde;al<br>el&eacute;ctrica cruda</div></div>
+    <div class="link">&rarr;</div>
+    <div class="box dim"><div class="t">(Acondiciona-<br>miento)</div></div>
+    <div class="link">&rarr;</div>
+    <div class="box"><div class="t">Microcon-<br>trolador</div></div>
+    <div class="link">&rarr;</div>
+    <div class="box accent"><div class="t">Interpre-<br>taci&oacute;n</div></div>
+  </div>
+  <p class="callback">&ldquo;C&aacute;mbienle solo la primera casilla. La cadena entera sigue siendo v&aacute;lida.&rdquo;</p>
+  <div class="questions">
+    <div class="q">Rango</div>
+    <div class="q">Resoluci&oacute;n</div>
+    <div class="q">Precisi&oacute;n</div>
+    <div class="q">Tiempo de respuesta</div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

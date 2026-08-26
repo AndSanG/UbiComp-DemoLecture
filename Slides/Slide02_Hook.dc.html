@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap');
+    * { box-sizing: border-box; }
+    body { margin:0; width:1280px; height:720px; overflow:hidden; position:relative; font-family:'Work Sans', system-ui, sans-serif; background:#ffffff; color:#1A1A1A; }
+    .label { font-family:'Barlow Semi Condensed', system-ui, sans-serif; }
+    .slide { position:relative; z-index:10; height:100%; padding: 110px 120px 100px; display:flex; flex-direction:column; justify-content:center; }
+    .statement { font-size:50px; font-weight:700; line-height:1.2; letter-spacing:-0.01em; max-width:960px; margin:0 0 40px; color:#1A1A1A; }
+    .statement .accent { color:#C10230; }
+    .support { font-size:19px; color:#3A3A3C; line-height:1.6; max-width:720px; margin:0 0 40px; }
+    .promise { font-size:17px; color:#1A1A1A; border-left:3px solid #C10230; padding-left:18px; max-width:640px; line-height:1.6; font-weight:500; }
+  </style>
+</helmet>
+<dc-import name="Chrome" eyebrow="APERTURA &middot; 2 MIN" slide-num="2" slide-total="26" theme="light" hint-size="1280px,720px"></dc-import>
+<div class="slide">
+  <p class="statement">Una placa Arduino es <span class="accent">un cerebro sin cuerpo</span>.</p>
+  <p class="support">Puede pensar (ejecutar l&oacute;gica), pero no puede sentir nada de lo que pasa a su alrededor: si es de d&iacute;a o de noche, si alguien la toca, si hay una pared a diez cent&iacute;metros.</p>
+  <p class="promise">Hoy le damos cuatro sentidos, uno a la vez: tacto, distancia, y dos formas de sentir su propio movimiento.</p>
+</div>
+</x-dc>
+</body>
+</html>

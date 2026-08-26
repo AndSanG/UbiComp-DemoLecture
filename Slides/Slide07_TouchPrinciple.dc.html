@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+    * { box-sizing: border-box; }
+    body { margin:0; width:1280px; height:720px; overflow:hidden; position:relative; font-family:'Work Sans', system-ui, sans-serif; background:#ffffff; color:#1A1A1A; }
+    .label { font-family:'Barlow Semi Condensed', system-ui, sans-serif; }
+    .mono { font-family:'IBM Plex Mono', ui-monospace, monospace; }
+    .slide { position:relative; z-index:10; height:100%; padding: 96px 96px 100px; display:flex; gap:72px; align-items:center; }
+    .title { font-size:32px; font-weight:700; margin:0 0 28px; }
+    .left { flex:1.15; }
+    .body { font-size:19px; line-height:1.65; color:#3A3A3C; max-width:560px; }
+    .body b { color:#1A1A1A; font-weight:600; }
+    .right { flex:1; border:1px solid #E4E3E1; background:#F6F5F3; border-radius:8px; padding:32px; }
+    .sig-label { font-family:'Barlow Semi Condensed', system-ui, sans-serif; font-size:16px; font-weight:600; letter-spacing:0.04em; color:#8A8D90; text-transform:uppercase; margin-bottom:8px; }
+    .sig-value { font-size:26px; color:#C10230; font-weight:700; margin-bottom:28px; }
+    .wave { width:100%; height:70px; }
+    .wave path { fill:none; stroke:#C10230; stroke-width:2; }
+    .wave-note { font-size:14px; color:#8A8D90; margin-top:14px; line-height:1.5; }
+  </style>
+</helmet>
+<dc-import name="Chrome" eyebrow="ESCENA 1 &middot; TACTO" slide-num="7" slide-total="26" theme="light" hint-size="1280px,720px"></dc-import>
+<div class="slide">
+  <div class="left">
+    <h2 class="title">Capacitancia que cruza un umbral</h2>
+    <p class="body">El cuerpo humano conduce electricidad y tiene su propia capacitancia. Al acercar el dedo al electrodo, se forma un capacitor entre el dedo y el chip. <b>Ese cambio cruza un umbral</b>, y el chip lo interpreta como un toque.</p>
+  </div>
+  <div class="right">
+    <div class="sig-label">Tipo de se&ntilde;al</div>
+    <div class="sig-value">Digital ON / OFF</div>
+    <svg class="wave" viewBox="0 0 300 60" preserveAspectRatio="none">
+      <path d="M0 45 L60 45 L60 15 L160 15 L160 45 L220 45 L220 15 L300 15" />
+    </svg>
+    <div class="wave-note">HIGH o LOW &middot; nada que convertir, nada que interpretar m&aacute;s all&aacute; de un umbral</div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>
