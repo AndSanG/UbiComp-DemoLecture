@@ -778,6 +778,12 @@ img, video, canvas, svg {
 #s22 .box.accent { border-color: var(--red); background: rgba(193,2,48,0.05); }
 #s22 .box.accent .t { color: var(--red); }
 #s22 .box.accent svg { color: var(--red); }
+#s22 .box.clickable { cursor: pointer; }
+#s22 .box.clickable .answer { display: none; }
+#s22 .box.clickable .hint { font-size: 26px; font-weight: 700; color: var(--dim2); }
+#s22 .box.clickable.accent .hint { color: var(--red); opacity: 0.5; }
+#s22 .box.clickable.revealed .hint { display: none; }
+#s22 .box.clickable.revealed .answer { display: block; }
 #s22 .link { width: 34px; display: flex; align-items: center; justify-content: center; color: var(--dashed); font-size: 20px; flex-shrink: 0; }
 
 /* ===========================================
@@ -1595,19 +1601,19 @@ body.edit-mode .slide.active [contenteditable="true"] {
                 <div class="t">Señal<br>eléctrica cruda</div>
             </div>
             <div class="link reveal">→</div>
-            <div class="box reveal">
+            <div class="box clickable reveal" tabindex="0" role="button" aria-label="Toca para revelar esta etapa">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"><polyline points="1,12 4,12 4,4 8,4 8,12 12,12 12,20 16,20 16,12 20,12 20,4 23,4 23,12"></polyline></svg>
-                <div class="t">(Acondiciona-<br>miento)</div>
+                <div class="t"><span class="hint">?</span><span class="answer">(Acondiciona-<br>miento)</span></div>
             </div>
             <div class="link reveal">→</div>
-            <div class="box accent reveal">
+            <div class="box accent clickable reveal" tabindex="0" role="button" aria-label="Toca para revelar esta etapa">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
-                <div class="t">Microcon-<br>trolador</div>
+                <div class="t"><span class="hint">?</span><span class="answer">Microcon-<br>trolador</span></div>
             </div>
             <div class="link reveal">→</div>
-            <div class="box accent reveal">
+            <div class="box accent clickable reveal" tabindex="0" role="button" aria-label="Toca para revelar esta etapa">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                <div class="t">Interpre-<br>tación</div>
+                <div class="t"><span class="hint">?</span><span class="answer">Interpre-<br>tación</span></div>
             </div>
         </div>
     </div>
@@ -1812,7 +1818,13 @@ class SlidePresentation {
         this.setupKeyboardNav();
         this.setupTouchNav();
         this.setupButtons();
-        this.showSlide(0, true);
+
+        let startSlide = 0;
+        try {
+            const saved = parseInt(localStorage.getItem('udla-storytelling-sensores-slide'), 10);
+            if (!isNaN(saved) && saved >= 0 && saved < this.total) startSlide = saved;
+        } catch (e) {}
+        this.showSlide(startSlide, true);
     }
 
     setupStageScale() {
@@ -1896,6 +1908,10 @@ class SlidePresentation {
         this.progressFill.style.width = `${((this.currentSlide + 1) / this.total) * 100}%`;
         this.prevBtn.disabled = this.currentSlide === 0;
         this.nextBtn.disabled = this.currentSlide === this.total - 1;
+
+        try {
+            localStorage.setItem('udla-storytelling-sensores-slide', this.currentSlide);
+        } catch (e) {}
     }
 }
 
@@ -2206,6 +2222,17 @@ const SlideEditor = {
         });
         setDistance(pctForCm(300));
     }
+
+    // Slide 22 — closing chain: click the last three boxes to reveal what's still missing
+    document.querySelectorAll('#s22 .box.clickable').forEach((box) => {
+        box.addEventListener('click', () => box.classList.toggle('revealed'));
+        box.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                box.classList.toggle('revealed');
+            }
+        });
+    });
 
     // Slide 20b — gyro demo: pitch/roll/yaw sliders drive a live 3D cube
     const gyroCube = document.getElementById('gyroCube');
