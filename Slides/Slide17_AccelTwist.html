@@ -465,12 +465,27 @@ img, video, canvas, svg {
 /* ===========================================
    SLIDE 17 — ACCEL TWIST (free fall)
    =========================================== */
-#s17 .slide-body { position: relative; z-index: 10; height: 100%; padding: 150px 165px 150px; display: flex; flex-direction: column; justify-content: center; }
+#s17 .slide-body { position: relative; z-index: 10; height: 100%; padding: 150px 165px 150px; display: flex; align-items: center; gap: 90px; }
+#s17 .left { flex: 1; min-width: 0; }
 #s17 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); margin-bottom: 30px; }
 #s17 .q { font-size: 51px; font-weight: 700; line-height: 1.25; max-width: 1230px; margin: 0 0 54px; color: var(--ink); }
 #s17 .ans { border-left: 5px solid var(--red); padding-left: 36px; }
-#s17 .ans-lead { font-size: 30px; font-weight: 600; color: var(--red); margin-bottom: 15px; }
-#s17 .ans-body { font-size: 26px; line-height: 1.65; color: var(--ink-soft); max-width: 1110px; }
+#s17 .ans-lead { font-size: 30px; font-weight: 600; color: var(--red); margin-bottom: 15px; cursor: pointer; }
+#s17 .ans-lead-hint { color: var(--dim2); font-weight: 500; text-decoration: underline; text-underline-offset: 5px; }
+#s17 .ans-lead-answer { display: none; }
+#s17 .ans.revealed .ans-lead-hint { display: none; }
+#s17 .ans.revealed .ans-lead-answer { display: inline; }
+#s17 .ans-body { font-size: 26px; line-height: 1.65; color: var(--ink-soft); max-width: 1110px; display: none; }
+#s17 .ans.revealed .ans-body { display: block; }
+#s17 .right { flex: 0 0 380px; display: flex; align-items: center; justify-content: center; align-self: stretch; }
+#s17 .ball-rig { position: relative; width: 120px; height: 560px; max-height: 100%; }
+#s17 .ball-track { position: absolute; left: 50%; top: 0; bottom: 14px; width: 2px; margin-left: -1px; background: repeating-linear-gradient(to bottom, var(--dashed) 0 8px, transparent 8px 18px); }
+#s17 .ball-ground { position: absolute; left: -129px; right: -129px; bottom: 0; height: 6px; background: var(--ink); border-radius: 3px; opacity: 0.85; }
+#s17 .ball { position: absolute; left: 50%; top: 0; width: 54px; height: 54px; margin-left: -27px; border-radius: 50%; background: var(--red); box-shadow: 0 10px 24px rgba(193,2,48,0.3); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 500; color: #fff; }
+#s17 .accel-line { position: absolute; top: 0; left: 0; height: 2px; background: var(--dim); transform-origin: 0 50%; }
+#s17 .accel-square { position: absolute; top: 0; width: 108px; height: 108px; background: #000; }
+#s17 .accel-square.left { left: -129px; }
+#s17 .accel-square.right { left: 141px; }
 
 /* ===========================================
    SLIDE 18 — ACCEL STORY (Nyquist)
@@ -722,11 +737,24 @@ body.edit-mode .slide.active [contenteditable="true"] {
 <main class="deck-stage" id="deckStage">
 <section class="slide active visible" id="s17" data-bg="light" data-eyebrow="Escena 3 · Acelerómetro" data-num="17" data-theme="light">
     <div class="slide-body">
-        <div class="h reveal">Pregunta con trampa</div>
-        <p class="q reveal">Si esta placa cae en caída libre, ¿qué le pasa a la lectura del acelerómetro?</p>
-        <div class="ans reveal">
-            <div class="ans-lead">Prácticamente cero.</div>
-            <p class="ans-body">Un acelerómetro no mide «aceleración» en el sentido intuitivo: mide la suma de la aceleración real y la gravedad. En reposo, esa suma es distinta de cero porque la gravedad sigue tirando hacia abajo. En caída libre, gravedad y aceleración se cancelan. El sensor, por sí solo, no puede distinguir reposo de caída.</p>
+        <div class="left">
+            <div class="h reveal">Pregunta con trampa</div>
+            <p class="q reveal">Si esta placa cae en caída libre, ¿qué le pasa a la lectura del acelerómetro?</p>
+            <div class="ans reveal" id="s17Ans">
+                <div class="ans-lead" id="s17AnsLead"><span class="ans-lead-hint">Toca para ver la respuesta →</span><span class="ans-lead-answer">Idealmente cero. El sensor no esta mintiendo, considera la gravedad.</span></div>
+                <p class="ans-body">La respuesta correcta: idealmente cero. Un acelerómetro mide la suma de la aceleración del objeto y la reacción a la gravedad. En reposo sobre la mesa, esa suma no es cero: es 1 g, porque la gravedad sigue tirando hacia abajo. En caída libre, gravedad y aceleración se cancelan, y la lectura cae a cero. Ahí está lo importante: reposo es 1 g, caída es cero. El sensor no puede, por sí solo, distinguir la caída libre de estar flotando sin gravedad: en ambos casos, la lectura es la misma. Y existen casos donde al caer rotando la suma es distinta de cero, pero ahí nos ayuda el siguiente sentido.</p>
+            </div>
+        </div>
+        <div class="right">
+            <div class="ball-rig" id="s17BallRig">
+                <div class="ball-track"></div>
+                <div class="ball-ground" id="s17Ground"></div>
+                <div class="accel-line left" id="s17LineLeft"></div>
+                <div class="accel-line right" id="s17LineRight"></div>
+                <div class="ball" id="s17Ball"><span id="s17BallVal">0.0</span></div>
+                <div class="accel-square left" id="s17SquareLeft"></div>
+                <div class="accel-square right" id="s17SquareRight"></div>
+            </div>
         </div>
     </div>
 </section>
@@ -838,6 +866,90 @@ body.edit-mode .slide.active [contenteditable="true"] {
             press();
             setTimeout(release, 350);
         });
+    }
+
+    // Slide 17 — accelerometer twist: click to reveal the trick-question answer
+    const s17Ans = document.getElementById('s17Ans');
+    if (s17Ans) {
+        s17Ans.addEventListener('click', () => s17Ans.classList.add('revealed'));
+    }
+
+    // Slide 17 — free-fall ball: drops, pauses 2s at the floor, then restarts.
+    // The two squares track the ball's center while falling (parallel connecting
+    // lines) but never cross the ground line: once the ball gets close enough,
+    // the squares pin to the ground while the ball keeps going, tilting the lines.
+    const s17Rig = document.getElementById('s17BallRig');
+    const s17Ball = document.getElementById('s17Ball');
+    const s17BallVal = document.getElementById('s17BallVal');
+    const s17Ground = document.getElementById('s17Ground');
+    const s17SquareLeft = document.getElementById('s17SquareLeft');
+    const s17SquareRight = document.getElementById('s17SquareRight');
+    const s17LineLeft = document.getElementById('s17LineLeft');
+    const s17LineRight = document.getElementById('s17LineRight');
+    if (s17Rig && s17Ball && s17BallVal && s17Ground && s17SquareLeft && s17SquareRight && s17LineLeft && s17LineRight) {
+        const fallMs = 1100;
+        const pauseMs = 2000;
+        const squareSize = 108;
+        const squareHalf = squareSize / 2;
+        const pairs = [
+            { square: s17SquareLeft, line: s17LineLeft },
+            { square: s17SquareRight, line: s17LineRight }
+        ];
+
+        const drop = () => {
+            const maxY = s17Rig.clientHeight - s17Ball.offsetHeight - 6;
+            s17Ball.style.transition = 'none';
+            s17Ball.style.transform = 'translateY(0px)';
+            void s17Ball.offsetHeight;
+            s17Ball.style.transition = `transform ${fallMs}ms cubic-bezier(0.55, 0, 1, 0.45)`;
+            requestAnimationFrame(() => {
+                s17Ball.style.transform = `translateY(${maxY}px)`;
+            });
+        };
+
+        s17Ball.addEventListener('transitionend', () => {
+            s17BallVal.textContent = '9.8';
+            setTimeout(() => { s17BallVal.textContent = '0.0'; drop(); }, pauseMs);
+        });
+
+        // Reads translateY off the ball's live transform matrix (works mid-transition).
+        // getBoundingClientRect can't be used here: the whole deck stage is scaled
+        // via CSS transform for responsive fit, which would mix scaled viewport
+        // pixels with the unscaled design pixels used for square/line sizing.
+        const getBallTranslateY = () => {
+            const t = getComputedStyle(s17Ball).transform;
+            if (t === 'none') return 0;
+            const m = t.match(/matrix\(([^)]+)\)/);
+            return m ? parseFloat(m[1].split(',')[5]) : 0;
+        };
+
+        const syncRig = () => {
+            const groundTop = s17Ground.offsetTop;
+            const ballCenterX = s17Ball.offsetLeft + s17Ball.offsetWidth / 2;
+            const ballCenterY = getBallTranslateY() + s17Ball.offsetHeight / 2;
+
+            pairs.forEach(({ square, line }) => {
+                const squareCenterX = square.offsetLeft + squareHalf;
+                const bottom = Math.min(ballCenterY + squareHalf, groundTop);
+                square.style.top = `${bottom - squareSize}px`;
+
+                const squareCenterY = bottom - squareHalf;
+                const dx = squareCenterX - ballCenterX;
+                const dy = squareCenterY - ballCenterY;
+                const length = Math.hypot(dx, dy);
+                const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+
+                line.style.left = `${ballCenterX}px`;
+                line.style.top = `${ballCenterY}px`;
+                line.style.width = `${length}px`;
+                line.style.transform = `translateY(-50%) rotate(${angle}deg)`;
+            });
+
+            requestAnimationFrame(syncRig);
+        };
+
+        drop();
+        syncRig();
     }
 
     // Slide 11 — distance: near/far buttons move a live cm readout
