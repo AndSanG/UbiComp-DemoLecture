@@ -454,6 +454,7 @@ img, video, canvas, svg {
 #s16 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; justify-content: space-between; }
 #s16 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 27px; }
 #s16 .title { font-size: 45px; font-weight: 700; margin: 0; max-width: 1230px; }
+#s16 .body { font-size: 26px; line-height: 1.6; color: var(--ink-soft); max-width: 1230px; margin: 24px 0 36px; }
 #s16 .row { display: flex; gap: 72px; }
 #s16 .left { flex: 1; display: flex; flex-direction: column; }
 #s16 .right { flex: 1; display: flex; align-items: flex-start; justify-content: center; }
@@ -728,17 +729,19 @@ body.edit-mode .slide.active [contenteditable="true"] {
     <div class="slide-body">
         <div class="h reveal">Tipo de señal</div>
         <h2 class="title reveal">Mismo fenómeno, dos formas de salida</h2>
+        <p class="body reveal">Masa suspendida por resortes en des/aceleración pierde sincronía.</p>
         <div class="row">
             <div class="left">
                 <div class="compare">
                     <div class="cmp reveal">
-                        <div class="chip">ADXL335</div>
-                        <div class="out">Voltaje analógico por eje</div>
-                        <div class="note">Barato, salida continua, un pin por eje.</div>
+                        <div class="chip">ADXL335 - Acelerometro dedicado</div>
+                        <div class="out">Voltaje analógico, un pin por eje para frecuencias en el orden de 50 Hz.</div>
+                        <div class="note">Mayor velocidad de lectura, menor consumo de energía.</div>
+                        <div class="note">Se usa en airbags.</div>
                     </div>
                     <div class="cmp reveal">
-                        <div class="chip">MPU-6050 (hoy)</div>
-                        <div class="out">Digital, por I2C</div>
+                        <div class="chip">MPU-6050 - Unidad de Medición Inercial (hoy)</div>
+                        <div class="out">Digital, por I2C. Frecuencia de muestreo de 1 kHz. Además entrega rotación.</div>
                         <div class="note">Dato ya digitalizado, un solo bus para los tres ejes.</div>
                     </div>
                 </div>

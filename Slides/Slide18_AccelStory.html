@@ -747,14 +747,15 @@ body.edit-mode .slide.active [contenteditable="true"] {
         <div class="left">
             <div class="h reveal">Caso real</div>
             <h2 class="title reveal">Vibración de una caja de engranajes, y el teorema de Nyquist</h2>
-            <p class="body reveal">En un aerogenerador que capturó vibración entre 0.5 Hz y 20 kHz con un acelerómetro de tres ejes. Nyquist exige muestrear al menos al doble de la frecuencia más alta de interés.</p>
+            <p class="body reveal">En un aerogenerador que capturó vibración entre 0.5 Hz y 10 kHz con un acelerómetro de tres ejes. Nyquist exige muestrear al menos al doble de la frecuencia más alta de interés. MPU-6050 no tiene nada que hacer aquí, necesitamos uno que cumpla con:</p>
             <div class="spec-row">
-                <div class="spec reveal">20 kHz de interés</div>
+                <div class="spec reveal">10 kHz de interés</div>
                 <div class="spec reveal">ADC de 16 bits</div>
-                <div class="spec reveal">200 kSPS</div>
+                <div class="spec reveal">20.1 kSPS</div>
+                <div class="spec reveal">Comunicación SPI</div>
             </div>
-            <p class="body reveal">Un ADC más lento no habría fallado de forma obvia: habría entregado un número, tranquilamente, pero ese número habría representado una vibración falsa, más baja de lo real. Ese fenómeno se llama <b>aliasing</b>.</p>
-            <div class="close reveal">Tercer sentido adquirido, con una advertencia: este sentido, solo, puede confundirse a sí mismo.</div>
+            <p class="body reveal">Un acelerometro más lento no habría fallado de forma obvia: habría entregado un número, tranquilamente, pero ese número habría representado una vibración falsa, más baja de lo real. Ese fenómeno se llama <b>aliasing</b>.</p>
+            <div class="close reveal">Tercer sentido adquirido, con una advertencia: este sentido, solo, puede "mentir".</div>
         </div>
         <div class="right reveal">
             <div class="sim-head">Simulador &middot; Teorema de Nyquist</div>
