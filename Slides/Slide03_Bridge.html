@@ -202,13 +202,28 @@ img, video, canvas, svg {
    =========================================== */
 #s03 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
 #s03 .title { font-size: 57px; font-weight: 700; line-height: 1.2; max-width: 1230px; margin: 0 0 18px; }
-#s03 .sub { font-size: 26px; color: var(--ink-soft); max-width: 1020px; margin: 0 0 72px; }
-#s03 .roadmap { display: flex; gap: 30px; margin-bottom: 72px; }
-#s03 .stop { flex: 1; border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 33px; }
-#s03 .stop .tag { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--red); margin-bottom: 15px; }
-#s03 .stop .desc { font-size: 23px; color: var(--ink-soft); line-height: 1.5; }
-#s03 .arrow { display: flex; align-items: center; color: var(--red); font-size: 30px; }
-#s03 .footer-quote { font-size: 24px; color: var(--ink); border-top: 1px solid var(--line); padding-top: 33px; font-weight: 500; }
+#s03 .sub { font-size: 26px; color: var(--ink-soft); max-width: 1020px; margin: 0 0 48px; }
+#s03 .content-row { display: flex; gap: 66px; align-items: flex-start; margin-bottom: 18px; }
+#s03 .roadmap { flex: 1.05; display: flex; flex-direction: column; gap: 0; }
+#s03 .stop { display: flex; gap: 30px; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--line); }
+#s03 .stop:last-child { border-bottom: 1px solid var(--line); }
+#s03 .stop .tag { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--red); width: 170px; flex-shrink: 0; }
+#s03 .stop .desc { font-size: 23px; color: var(--ink-soft); line-height: 1.45; }
+#s03 .stack { flex: 1; }
+#s03 .stack-panel { border: 1px solid var(--line); border-radius: 12px; background: #ffffff; padding: 16px 21px 18px; }
+#s03 .stack-title { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 19px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); margin-bottom: 13px; }
+#s03 .stack-box { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 11px 19px; }
+#s03 .stack-box.emphasis { border: 2px solid var(--red); background: var(--red-soft); padding: 10px 18px; }
+#s03 .stack-box .stage-label { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 17px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+#s03 .stack-box .stage-items { display: flex; flex-wrap: wrap; gap: 8px; }
+#s03 .stack-box .chip { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--ink-soft); background: #ffffff; border: 1px solid var(--line); border-radius: 5px; padding: 5px 10px; }
+#s03 .stack-link { display: flex; align-items: center; justify-content: center; gap: 9px; padding: 6px 0; }
+#s03 .stack-link .arrow-up { color: var(--red); font-size: 16px; line-height: 1; }
+#s03 .stack-link .link-label { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 14px; color: var(--dim2); letter-spacing: 0.02em; }
+#s03 .stack-env { display: flex; align-items: center; justify-content: center; gap: 9px; padding-top: 8px; }
+#s03 .stack-env .arrow-down { color: var(--dim); font-size: 16px; line-height: 1; }
+#s03 .stack-env .env-label { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
+#s03 .footer-quote { font-size: 24px; color: var(--ink); border-top: 1px solid var(--line); padding-top: 27px; font-weight: 500; }
 
 /* ===========================================
    SLIDE 04 — LA CADENA DE LA PERCEPCIÓN
@@ -724,23 +739,79 @@ body.edit-mode .slide.active [contenteditable="true"] {
     <div class="slide-body">
         <h2 class="title reveal">Ya saben hablarle a esta placa.</h2>
         <p class="sub reveal">La configuraron, le mandaron datos por serial, la conectaron con Python. Lo único que le ha faltado es algo que valga la pena reportar. Hoy se lo damos.</p>
-        <div class="roadmap">
-            <div class="stop reveal">
-                <div class="tag">Sesión 24</div>
-                <div class="desc">Estos datos viajan a Python para graficarse.</div>
+        <div class="content-row">
+            <div class="roadmap">
+                <div class="stop reveal">
+                    <div class="tag">Sesión 23</div>
+                    <div class="desc">Hoy</div>
+                </div>
+                <div class="stop reveal">
+                    <div class="tag">Sesión 24</div>
+                    <div class="desc">Estos datos viajan a Python para graficarse.</div>
+                </div>
+                <div class="stop reveal">
+                    <div class="tag">Unidad 3</div>
+                    <div class="desc">Acelerómetro + giroscopio: base del laboratorio de fusión de sensores (AHRS) en Unity.</div>
+                </div>
+                <div class="stop reveal">
+                    <div class="tag">Sesión 30</div>
+                    <div class="desc">Evaluación práctica de los cuatro sensores: 25% del Progreso 2.</div>
+                </div>
             </div>
-            <div class="arrow reveal">→</div>
-            <div class="stop reveal">
-                <div class="tag">Unidad 3</div>
-                <div class="desc">Acelerómetro + giroscopio: base del laboratorio de fusión de sensores (AHRS) en Unity.</div>
-            </div>
-            <div class="arrow reveal">→</div>
-            <div class="stop reveal">
-                <div class="tag">Sesión 30</div>
-                <div class="desc">Evaluación práctica de los cuatro sensores: 25% del Progreso 2.</div>
+            <div class="stack reveal">
+                <div class="stack-panel">
+                    <div class="stack-title">Arquitectura IoT</div>
+                    <div class="stack-box">
+                        <div class="stage-label">Stage 4 · Application &amp; Cloud</div>
+                        <div class="stage-items">
+                            <span class="chip">User Dashboards</span>
+                            <span class="chip">Machine Learning</span>
+                            <span class="chip">Cloud Databases</span>
+                        </div>
+                    </div>
+                    <div class="stack-link">
+                        <span class="arrow-up">▲</span>
+                        <span class="link-label">Secure Web API (HTTPS / MQTT)</span>
+                    </div>
+                    <div class="stack-box">
+                        <div class="stage-label">Stage 3 · Edge Processing</div>
+                        <div class="stage-items">
+                            <span class="chip">Data Filtering</span>
+                            <span class="chip">Local Analytics</span>
+                            <span class="chip">Alert Triggers</span>
+                        </div>
+                    </div>
+                    <div class="stack-link">
+                        <span class="arrow-up">▲</span>
+                        <span class="link-label">Internet Uplink (5G / Fiber / Wi-Fi)</span>
+                    </div>
+                    <div class="stack-box">
+                        <div class="stage-label">Stage 2 · Connectivity &amp; Gateways</div>
+                        <div class="stage-items">
+                            <span class="chip">Protocol Translation</span>
+                            <span class="chip">Data Aggregation</span>
+                            <span class="chip">Firewalls</span>
+                        </div>
+                    </div>
+                    <div class="stack-link">
+                        <span class="arrow-up">▲</span>
+                        <span class="link-label">Local Mesh Network (BLE / Zigbee / LoRa)</span>
+                    </div>
+                    <div class="stack-box emphasis">
+                        <div class="stage-label">Stage 1 · Perception Layer</div>
+                        <div class="stage-items">
+                            <span class="chip">Sensors (Data Input)</span>
+                            <span class="chip">Actuators (Physical Action)</span>
+                        </div>
+                    </div>
+                    <div class="stack-env">
+                        <span class="arrow-down">▼</span>
+                        <span class="env-label">Physical Environment (Real World)</span>
+                    </div>
+                </div>
             </div>
         </div>
-        <p class="footer-quote reveal">"Todo lo de hoy vuelve a aparecer, dos veces más, antes de que termine el curso."</p>
+        <p class="footer-quote reveal">"Todo lo de hoy vuelve a aparecer antes de que termine el curso."</p>
     </div>
 </section>
 </main>

@@ -315,12 +315,14 @@ img, video, canvas, svg {
 /* ===========================================
    SLIDE 09 — TOUCH CLOSE
    =========================================== */
-#s09 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
+#s09 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; justify-content: center; }
 #s09 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 27px; }
-#s09 .alts { display: flex; gap: 24px; margin-bottom: 84px; }
+#s09 .alts { display: flex; gap: 24px; margin-bottom: 60px; }
 #s09 .alt { flex: 1; border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 27px 30px; font-size: 23px; color: var(--ink-soft); line-height: 1.5; }
 #s09 .alt b { color: var(--ink); display: block; margin-bottom: 9px; font-size: 23px; }
-#s09 .close { margin-top: auto; border-top: 1px solid var(--line); padding-top: 48px; }
+#s09 .alt-img { width: 210px; height: 210px; margin: 24px auto 0; background: #ffffff; border: 1px solid var(--line); border-radius: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#s09 .alt-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+#s09 .close { border-top: 1px solid var(--line); padding-top: 48px; }
 #s09 .chain-line { font-size: 26px; color: var(--red); margin-bottom: 18px; font-weight: 500; }
 #s09 .final { font-size: 39px; font-weight: 700; color: var(--ink); }
 
@@ -724,9 +726,9 @@ body.edit-mode .slide.active [contenteditable="true"] {
     <div class="slide-body">
         <div class="h reveal">Alternativas</div>
         <div class="alts">
-            <div class="alt reveal"><b>Interruptor mecánico</b>Más simple, inmune a la humedad, se desgasta con el uso.</div>
-            <div class="alt reveal"><b>Sensor resistivo</b>Funciona sin necesidad de un dedo conductor, pero es más lento.</div>
-            <div class="alt reveal"><b>Infrarrojo de proximidad</b>Ni siquiera hay que tocar el sensor.</div>
+            <div class="alt reveal"><b>Interruptor mecánico</b>Más simple, inmune a la humedad, se desgasta con el uso.<div class="alt-img"><img src="img/s9sensor1.jpg" alt="Interruptor mecánico"></div></div>
+            <div class="alt reveal"><b>Sensor resistivo</b>Funciona sin necesidad de un dedo conductor, pero es más lento.<div class="alt-img"><img src="img/s9sensor2.jpg" alt="Sensor resistivo"></div></div>
+            <div class="alt reveal"><b>Infrarrojo de proximidad</b>Ni siquiera hay que tocar el sensor, pero ese es otro sentido.<div class="alt-img"><img src="img/s9sensor3.jpg" alt="Sensor infrarrojo de proximidad"></div></div>
         </div>
         <div class="close">
             <div class="chain-line reveal">Fenómeno: un dedo · Transductor: electrodo capacitivo · Señal: HIGH / LOW</div>

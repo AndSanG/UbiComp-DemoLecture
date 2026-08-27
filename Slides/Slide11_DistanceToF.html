@@ -345,58 +345,93 @@ img, video, canvas, svg {
 #s11 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 24px; }
 #s11 .title { font-size: 48px; font-weight: 700; margin: 0 0 33px; max-width: 1230px; }
 #s11 .body { font-size: 27px; line-height: 1.6; color: var(--ink-soft); max-width: 1140px; margin-bottom: 30px; }
-#s11 .code { background: var(--dark-bg); color: var(--red); border-radius: 9px; padding: 21px 27px; font-family: 'IBM Plex Mono', monospace; font-size: 24px; margin-bottom: 54px; display: inline-block; }
+#s11 .code { background: var(--dark-bg); color: var(--red); border-radius: 9px; padding: 21px 27px; font-family: 'IBM Plex Mono', monospace; font-size: 24px; margin-bottom: 42px; display: inline-block; }
+#s11 .row { display: flex; gap: 84px; align-items: flex-start; margin-bottom: 30px; }
+#s11 .left { flex: 1.3; }
+#s11 .right { flex: 1; }
 #s11 .scale { margin-top: auto; border-top: 1px solid var(--line); padding-top: 42px; display: flex; gap: 36px; align-items: center; }
 #s11 .scale-tag { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.04em; color: var(--red); border: 1px solid var(--red-border-strong); border-radius: 30px; padding: 12px 24px; flex-shrink: 0; text-transform: uppercase; }
 #s11 .scale-body { font-size: 26px; line-height: 1.55; color: var(--ink); }
 #s11 .scale-body b { color: var(--ink); }
-#s11 .demo-row { margin-bottom: 42px; max-width: 1140px; }
 
 /* ===========================================
-   INTERACTIVE SENSOR DEMOS — shared components
-   Live buttons that simulate a sensor reading
-   during the lecture (touch toggle, distance sim)
+   SLIDE 11 — distance drag simulator
+   Drag the object across the stage to move it
+   and watch the echo wave + live cm readout
    =========================================== */
-.demo-btn {
-    font-family: 'Barlow Semi Condensed', system-ui, sans-serif;
-    font-size: 21px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--red);
-    background: #ffffff;
-    border: 1px solid var(--red-border-strong);
-    border-radius: 30px;
-    padding: 12px 24px;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s, transform 0.15s;
-}
-.demo-btn:hover { background: var(--red); color: #ffffff; }
-.demo-btn:active { transform: scale(0.96); }
-.term-live-dot {
-    display: inline-block;
-    width: 9px; height: 9px;
-    border-radius: 50%;
-    background: var(--red);
-    margin-left: 9px;
-    animation: demoPulse 1.6s ease-in-out infinite;
-}
-@keyframes demoPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-.demo-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
+#s11 .sim {
+    margin-bottom: 0;
     border: 1px solid var(--line);
     background: var(--panel);
     border-radius: 9px;
-    padding: 24px 27px;
+    padding: 18px 24px;
 }
-.demo-readout { display: flex; flex-direction: column; gap: 6px; }
-.demo-label { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); }
-.demo-value { font-size: 32px; font-weight: 700; color: var(--ink); font-family: 'IBM Plex Mono', monospace; transition: color 0.2s; }
-.demo-value.pulse { color: var(--red); }
-.demo-controls { display: flex; gap: 12px; }
+#s11 .sim-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 15px; }
+#s11 .sim-label { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); }
+#s11 .sim-value { font-size: 23px; font-weight: 700; color: var(--ink); font-family: 'IBM Plex Mono', monospace; transition: color 0.2s; }
+#s11 .sim-value.pulse { color: var(--red); }
+#s11 .sim-stage {
+    position: relative; height: 54px; border-bottom: 2px solid var(--dashed);
+    cursor: grab; touch-action: none; user-select: none;
+}
+#s11 .sim-stage.dragging { cursor: grabbing; }
+#s11 .sim-sensor {
+    position: absolute; left: 0; bottom: 0; width: 24px; height: 33px;
+    background: var(--ink); border-radius: 4px 4px 0 0;
+    display: flex; align-items: center; justify-content: center;
+}
+#s11 .sim-sensor-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--dim); }
+#s11 .sim-object {
+    position: absolute; bottom: 0; width: 27px; height: 39px;
+    background: var(--red); border-radius: 3px;
+    cursor: grab;
+    transition: left 0.08s linear;
+}
+#s11 .sim-stage.dragging .sim-object { cursor: grabbing; transition: none; }
+#s11 .sim-wave {
+    position: absolute; left: 30px; height: 0;
+    transition: width 0.08s linear;
+}
+#s11 .sim-stage.dragging .sim-wave { transition: none; }
+#s11 .sim-wave-out { bottom: 24px; border-top: 2px dashed var(--red-border-strong); }
+#s11 .sim-wave-out::after {
+    content: ''; position: absolute; right: 0; top: -4px;
+    width: 0; height: 0;
+    border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+    border-left: 6px solid var(--red-border-strong);
+}
+#s11 .sim-wave-back { bottom: 10px; border-top: 2px dashed var(--ink-soft); }
+#s11 .sim-wave-back::before {
+    content: ''; position: absolute; left: -6px; top: -4px;
+    width: 0; height: 0;
+    border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+    border-right: 6px solid var(--ink-soft);
+}
+#s11 .sim-hint { font-size: 18px; color: var(--dim2); margin-top: 12px; font-weight: 500; }
+@keyframes simObjectHint { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(9px); } }
+#s11 .sim-object.hint { animation: simObjectHint 1.3s ease-in-out infinite; }
+#s11 .sim-stage.dragging .sim-object { animation: none; }
+#s11 .term {
+    margin-bottom: 0;
+    background: #0c0c0d;
+    border: 1px solid var(--dark-line);
+    border-radius: 9px;
+    padding: 21px 24px;
+    box-shadow: 0 24px 48px -24px rgba(0,0,0,0.35);
+}
+#s11 .term-head { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.05em; color: rgba(255,255,255,0.45); margin-bottom: 12px; text-transform: uppercase; display: flex; align-items: center; }
+#s11 #distLog {
+    max-height: 126px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+#s11 #distLog::-webkit-scrollbar { width: 6px; }
+#s11 #distLog::-webkit-scrollbar-track { background: transparent; }
+#s11 #distLog::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 3px; }
+#s11 .term-line { font-family: 'IBM Plex Mono', monospace; font-size: 16px; color: rgba(255,255,255,0.72); line-height: 1.4; white-space: pre-wrap; }
+#s11 .term-line.boot { color: #eab308; font-style: italic; opacity: 0.8; }
 
 /* ===========================================
    SLIDE 12 — DISTANCE · TRIANGULATION (key moment)
@@ -724,21 +759,33 @@ body.edit-mode .slide.active [contenteditable="true"] {
     <div class="slide-body">
         <div class="h reveal">Principio 1 · tiempo de vuelo</div>
         <h2 class="title reveal">Un eco: emitir, rebotar, medir el tiempo</h2>
-        <p class="body reveal">Se emite un pulso ultrasónico de 40 kHz, se mide cuánto tarda en rebotar y regresar, y como ya se conoce la velocidad del sonido, ese tiempo se convierte directamente en distancia.</p>
-        <div class="code reveal">distance = duration * 0.034 / 2;</div>
-        <div class="demo-row reveal">
-            <div class="demo-readout">
-                <span class="demo-label">Lectura en vivo</span>
-                <span class="demo-value" id="distValue">32 cm</span>
+        <div class="row reveal">
+            <div class="left">
+                <p class="body">Se emite un pulso ultrasónico de 40 kHz, se mide cuánto tarda en rebotar y regresar, y como ya se conoce la velocidad del sonido, ese tiempo se convierte directamente en distancia.</p>
+                <div class="code">distance = duration * 0.034 / 2;</div>
+                <div class="sim">
+                    <div class="sim-head">
+                        <span class="sim-label">Objeto frente al sensor</span>
+                        <span class="sim-value" id="distVal">300 cm</span>
+                    </div>
+                    <div class="sim-stage" id="distStage">
+                        <div class="sim-sensor"><span class="sim-sensor-dot"></span></div>
+                        <div class="sim-wave sim-wave-out" id="distWaveOut"></div>
+                        <div class="sim-wave sim-wave-back" id="distWaveBack"></div>
+                        <div class="sim-object hint" id="distObject"></div>
+                    </div>
+                    <p class="sim-hint">Arrastra el objeto para simular la distancia</p>
+                </div>
             </div>
-            <div class="demo-controls">
-                <button type="button" class="demo-btn" id="distFarBtn">Alejar mano</button>
-                <button type="button" class="demo-btn" id="distNearBtn">Acercar mano</button>
+            <div class="right">
+                <div class="term">
+                    <div class="term-head">Serial Monitor<span class="term-live-dot"></span></div>
+                    <div id="distLog">
+                        <div class="term-line boot">=== void loop() iniciado ===</div>
+                        <div class="term-line">Distance: 300.00 cm</div>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="scale reveal">
-            <div class="scale-tag">Escalando la idea</div>
-            <div class="scale-body">El mismo principio, cambiando sonido por luz y un solo punto por muchos ángulos a la vez, es <b>LiDAR</b>: lo que usa un carro autónomo para construir un mapa de su entorno.</div>
         </div>
     </div>
 </section>
@@ -852,26 +899,63 @@ body.edit-mode .slide.active [contenteditable="true"] {
         });
     }
 
-    // Slide 11 — distance: near/far buttons move a live cm readout
-    const distValue = document.getElementById('distValue');
-    const nearBtn = document.getElementById('distNearBtn');
-    const farBtn = document.getElementById('distFarBtn');
-    let distanceCm = 32;
-    const renderDistance = () => {
-        distValue.textContent = `${distanceCm} cm`;
-        distValue.classList.add('pulse');
-        clearTimeout(renderDistance._t);
-        renderDistance._t = setTimeout(() => distValue.classList.remove('pulse'), 300);
-    };
-    if (distValue && nearBtn && farBtn) {
-        nearBtn.addEventListener('click', () => {
-            distanceCm = Math.max(2, distanceCm - (10 + Math.floor(Math.random() * 15)));
-            renderDistance();
+    // Slide 11 — distance: drag the object across the stage to move it + echo wave + live cm readout
+    const distVal = document.getElementById('distVal');
+    const distStage = document.getElementById('distStage');
+    const distObject = document.getElementById('distObject');
+    const distWaveOut = document.getElementById('distWaveOut');
+    const distWaveBack = document.getElementById('distWaveBack');
+    const distLog = document.getElementById('distLog');
+    if (distVal && distStage && distObject && distWaveOut && distWaveBack) {
+        const PCT_MIN = 4, PCT_MAX = 94, CM_MIN = 2, CM_MAX = 400;
+        const pctForCm = (cm) => PCT_MIN + ((cm - CM_MIN) / (CM_MAX - CM_MIN)) * (PCT_MAX - PCT_MIN);
+        let lastLogAt = 0;
+        const logReading = (cmExact) => {
+            const now = performance.now();
+            if (now - lastLogAt < 140) return;
+            lastLogAt = now;
+            const jittered = Math.max(0, cmExact + (Math.random() * 0.3 - 0.15));
+            const line = document.createElement('div');
+            line.className = 'term-line';
+            line.textContent = `Distance: ${jittered.toFixed(2)} cm`;
+            distLog.appendChild(line);
+            while (distLog.children.length > 40) {
+                distLog.removeChild(distLog.firstChild);
+            }
+            distLog.scrollTop = distLog.scrollHeight;
+        };
+        const setDistance = (pct) => {
+            pct = Math.min(PCT_MAX, Math.max(PCT_MIN, pct));
+            const cmExact = ((pct - PCT_MIN) / (PCT_MAX - PCT_MIN)) * (CM_MAX - CM_MIN) + CM_MIN;
+            const cm = Math.round(cmExact);
+            distVal.textContent = `${cm} cm`;
+            distObject.style.left = `calc(${pct}% - 14px)`;
+            distWaveOut.style.width = `calc(${pct}% - 44px)`;
+            distWaveBack.style.width = `calc(${pct}% - 44px)`;
+            distVal.classList.add('pulse');
+            clearTimeout(setDistance._t);
+            setDistance._t = setTimeout(() => distVal.classList.remove('pulse'), 200);
+            if (distLog) logReading(cmExact);
+        };
+        const pctFromEvent = (e) => {
+            const rect = distStage.getBoundingClientRect();
+            return ((e.clientX - rect.left) / rect.width) * 100;
+        };
+        const onMove = (e) => setDistance(pctFromEvent(e));
+        const onUp = () => {
+            distStage.classList.remove('dragging');
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+        };
+        distStage.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            distStage.classList.add('dragging');
+            distObject.classList.remove('hint');
+            setDistance(pctFromEvent(e));
+            window.addEventListener('pointermove', onMove);
+            window.addEventListener('pointerup', onUp);
         });
-        farBtn.addEventListener('click', () => {
-            distanceCm = Math.min(400, distanceCm + (10 + Math.floor(Math.random() * 15)));
-            renderDistance();
-        });
+        setDistance(pctForCm(300));
     }
 })();
 </script>

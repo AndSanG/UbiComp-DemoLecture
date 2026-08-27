@@ -301,9 +301,9 @@ img, video, canvas, svg {
 /* ===========================================
    SLIDE 08 — TOUCH TWIST (debounce)
    =========================================== */
-#s08 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
-#s08 .row { display: flex; gap: 84px; flex: 1; }
-#s08 .col { flex: 1; }
+#s08 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; justify-content: center; }
+#s08 .row { display: flex; align-items: center; gap: 72px; }
+#s08 .content { flex: 1.1; display: flex; flex-direction: column; gap: 48px; }
 #s08 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 27px; }
 #s08 .apps { display: flex; flex-direction: column; gap: 21px; }
 #s08 .app { font-size: 29px; color: var(--ink); padding-bottom: 21px; border-bottom: 1px solid var(--line); }
@@ -311,6 +311,8 @@ img, video, canvas, svg {
 #s08 .twist .h { color: var(--red); }
 #s08 .twist-title { font-size: 33px; font-weight: 700; margin: 0 0 18px; }
 #s08 .twist-body { font-size: 24px; line-height: 1.6; color: rgba(255,255,255,0.85); }
+#s08 .image-col { flex: 1; }
+#s08 .image-col img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 
 /* ===========================================
    SLIDE 09 — TOUCH CLOSE
@@ -723,20 +725,23 @@ body.edit-mode .slide.active [contenteditable="true"] {
 <section class="slide active visible" id="s08" data-bg="light" data-eyebrow="Escena 1 · Tacto" data-num="8" data-theme="light">
     <div class="slide-body">
         <div class="row">
-            <div class="col">
-                <div class="h reveal">Aplicación real</div>
-                <div class="apps">
-                    <div class="app reveal">Botones de un microondas</div>
-                    <div class="app reveal">El panel de un ascensor</div>
-                    <div class="app reveal">Pantallas táctiles (versión multitáctil del mismo principio)</div>
+            <div class="content">
+                <div class="apps-section">
+                    <div class="h reveal">Aplicación real</div>
+                    <div class="apps">
+                        <div class="app reveal">Botones de un microondas</div>
+                        <div class="app reveal">El panel de un ascensor</div>
+                        <div class="app reveal">Pantallas táctiles (versión multitáctil del mismo principio)</div>
+                    </div>
                 </div>
-            </div>
-            <div class="col">
                 <div class="twist reveal">
                     <div class="h">El giro: rebote (debounce)</div>
                     <div class="twist-title">Una sola transición, varias lecturas</div>
                     <div class="twist-body">Toquen el sensor una sola vez: en pantalla debería verse una sola transición. Muchas veces aparecen varias, ruidosas. No es un defecto de este sensor: le pasa a cualquier sensor digital que reacciona a un evento físico, incluido el teclado en el que se toma apuntes. Se resuelve con un pequeño <em>delay</em> en el firmware.</div>
                 </div>
+            </div>
+            <div class="image-col reveal">
+                <img src="img/buttonpress.png" alt="Diagrama de voltaje del rebote de un interruptor: fluctuaciones antes de estabilizarse en 5V">
             </div>
         </div>
     </div>
