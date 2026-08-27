@@ -2148,26 +2148,63 @@ const SlideEditor = {
         syncRig();
     }
 
-    // Slide 11 — distance: near/far buttons move a live cm readout
-    const distValue = document.getElementById('distValue');
-    const nearBtn = document.getElementById('distNearBtn');
-    const farBtn = document.getElementById('distFarBtn');
-    let distanceCm = 32;
-    const renderDistance = () => {
-        distValue.textContent = `${distanceCm} cm`;
-        distValue.classList.add('pulse');
-        clearTimeout(renderDistance._t);
-        renderDistance._t = setTimeout(() => distValue.classList.remove('pulse'), 300);
-    };
-    if (distValue && nearBtn && farBtn) {
-        nearBtn.addEventListener('click', () => {
-            distanceCm = Math.max(2, distanceCm - (10 + Math.floor(Math.random() * 15)));
-            renderDistance();
+    // Slide 11 — distance: drag the object across the stage to move it + echo wave + live cm readout
+    const distVal = document.getElementById('distVal');
+    const distStage = document.getElementById('distStage');
+    const distObject = document.getElementById('distObject');
+    const distWaveOut = document.getElementById('distWaveOut');
+    const distWaveBack = document.getElementById('distWaveBack');
+    const distLog = document.getElementById('distLog');
+    if (distVal && distStage && distObject && distWaveOut && distWaveBack) {
+        const PCT_MIN = 4, PCT_MAX = 94, CM_MIN = 2, CM_MAX = 400;
+        const pctForCm = (cm) => PCT_MIN + ((cm - CM_MIN) / (CM_MAX - CM_MIN)) * (PCT_MAX - PCT_MIN);
+        let lastLogAt = 0;
+        const logReading = (cmExact) => {
+            const now = performance.now();
+            if (now - lastLogAt < 140) return;
+            lastLogAt = now;
+            const jittered = Math.max(0, cmExact + (Math.random() * 0.3 - 0.15));
+            const line = document.createElement('div');
+            line.className = 'term-line';
+            line.textContent = `Distance: ${jittered.toFixed(2)} cm`;
+            distLog.appendChild(line);
+            while (distLog.children.length > 40) {
+                distLog.removeChild(distLog.firstChild);
+            }
+            distLog.scrollTop = distLog.scrollHeight;
+        };
+        const setDistance = (pct) => {
+            pct = Math.min(PCT_MAX, Math.max(PCT_MIN, pct));
+            const cmExact = ((pct - PCT_MIN) / (PCT_MAX - PCT_MIN)) * (CM_MAX - CM_MIN) + CM_MIN;
+            const cm = Math.round(cmExact);
+            distVal.textContent = `${cm} cm`;
+            distObject.style.left = `calc(${pct}% - 14px)`;
+            distWaveOut.style.width = `calc(${pct}% - 44px)`;
+            distWaveBack.style.width = `calc(${pct}% - 44px)`;
+            distVal.classList.add('pulse');
+            clearTimeout(setDistance._t);
+            setDistance._t = setTimeout(() => distVal.classList.remove('pulse'), 200);
+            if (distLog) logReading(cmExact);
+        };
+        const pctFromEvent = (e) => {
+            const rect = distStage.getBoundingClientRect();
+            return ((e.clientX - rect.left) / rect.width) * 100;
+        };
+        const onMove = (e) => setDistance(pctFromEvent(e));
+        const onUp = () => {
+            distStage.classList.remove('dragging');
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+        };
+        distStage.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            distStage.classList.add('dragging');
+            distObject.classList.remove('hint');
+            setDistance(pctFromEvent(e));
+            window.addEventListener('pointermove', onMove);
+            window.addEventListener('pointerup', onUp);
         });
-        farBtn.addEventListener('click', () => {
-            distanceCm = Math.min(400, distanceCm + (10 + Math.floor(Math.random() * 15)));
-            renderDistance();
-        });
+        setDistance(pctForCm(300));
     }
 
     // Slide 20b — gyro demo: pitch/roll/yaw sliders drive a live 3D cube
