@@ -554,6 +554,54 @@ img, video, canvas, svg {
 #s20 .sig-note { font-size: 21px; color: var(--dim); line-height: 1.5; }
 
 /* ===========================================
+   SLIDE 20b — GYRO SIGNAL DEMO (live cube)
+   =========================================== */
+#s20demo .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; gap: 96px; align-items: center; }
+#s20demo .left { flex: 1.15; }
+#s20demo .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 24px; }
+#s20demo .title { font-size: 45px; font-weight: 700; margin: 0 0 30px; color: var(--ink); }
+#s20demo .body { font-size: 26px; line-height: 1.6; color: var(--ink-soft); max-width: 840px; margin-bottom: 42px; }
+#s20demo .body b { color: var(--ink); }
+#s20demo .apps { display: flex; flex-direction: column; gap: 15px; }
+#s20demo .app { font-size: 23px; color: var(--ink-soft); }
+#s20demo .right { flex: 1.35; height: 620px; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 36px 39px; display: flex; align-items: center; }
+
+/* --- gyro 3D orientation demo --- */
+#s20demo .gyro-demo { display: flex; gap: 27px; align-items: center; width: 100%; height: 100%; }
+#s20demo .gyro-controls { flex: 0 0 216px; display: flex; flex-direction: column; gap: 24px; }
+#s20demo .gyro-slider { display: flex; flex-direction: column; gap: 9px; }
+#s20demo .gyro-slider .row { display: flex; align-items: baseline; justify-content: space-between; }
+#s20demo .gyro-slider .axis-label { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 17px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); }
+#s20demo .gyro-slider .val { font-family: 'IBM Plex Mono', monospace; font-size: 17px; font-weight: 700; color: var(--red); min-width: 48px; text-align: right; }
+#s20demo .gyro-slider input[type="range"] { width: 100%; accent-color: var(--red); cursor: pointer; }
+#s20demo .gyro-reset-btn { margin-top: 6px; width: 100%; }
+#s20demo .gyro-viewport { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; background: var(--dark-bg); border-radius: 9px; perspective: 900px; cursor: grab; touch-action: none; user-select: none; }
+#s20demo .gyro-viewport.is-dragging { cursor: grabbing; }
+#s20demo .gyro-cube { position: relative; width: 150px; height: 150px; transform-style: preserve-3d; transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+#s20demo .gyro-cube.gyro-animate { transition: transform 0.4s var(--ease-out-expo); }
+#s20demo .gyro-face { position: absolute; width: 150px; height: 150px; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.05em; color: #ffffff; border: 1px solid rgba(255,255,255,0.4); }
+#s20demo .gyro-face.front  { background: rgba(193,2,48,0.55); transform: translateZ(75px); }
+#s20demo .gyro-face.back   { background: rgba(59,130,246,0.5); transform: rotateY(180deg) translateZ(75px); }
+#s20demo .gyro-face.left  { background: rgba(168,85,247,0.55); transform: rotateY(90deg) translateZ(75px); }
+#s20demo .gyro-face.right   { background: rgba(245,158,11,0.55); transform: rotateY(-90deg) translateZ(75px); }
+#s20demo .gyro-face.top    { background: rgba(34,197,94,0.55); transform: rotateX(90deg) translateZ(75px); }
+#s20demo .gyro-face.bottom { background: rgba(148,163,184,0.55); transform: rotateX(-90deg) translateZ(75px); }
+
+/* XYZ axes, origin at the cube's own center (0,0,0) */
+#s20demo .gyro-axes { position: absolute; top: 75px; left: 75px; width: 0; height: 0; transform-style: preserve-3d; }
+#s20demo .axis-origin { position: absolute; top: -4px; left: -4px; width: 8px; height: 8px; border-radius: 50%; background: #ffffff; border: 1px solid rgba(0,0,0,0.35); }
+#s20demo .axis { position: absolute; top: -1.5px; left: 0; width: 200px; height: 3px; background: var(--ac); transform-origin: 0 50%; transform-style: preserve-3d; }
+#s20demo .axis::after { content: ''; position: absolute; right: -8px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ac); }
+#s20demo .axis .axis-label { position: absolute; right: -26px; top: 50%; transform: translateY(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 700; color: var(--ac); white-space: nowrap; }
+/* X = front (roll axis), Y = right (pitch axis), Z = down (yaw axis) — aerospace/AHRS convention */
+#s20demo .axis-x { --ac: #FF5C7A; transform: rotateY(-90deg); }
+#s20demo .axis-x .axis-label { transform: translateY(-50%) rotateY(90deg); }
+#s20demo .axis-y { --ac: #22c55e; transform: rotate(180deg); }
+#s20demo .axis-y .axis-label { transform: translateY(-50%) rotate(180deg); }
+#s20demo .axis-z { --ac: #60a5fa; transform: rotate(90deg); }
+#s20demo .axis-z .axis-label { transform: translateY(-50%) rotate(-90deg); }
+
+/* ===========================================
    SLIDE 21 — GYRO CLIFFHANGER (drift)
    =========================================== */
 #s21 .slide-body { position: relative; z-index: 10; height: 100%; padding: 135px 144px 150px; display: flex; flex-direction: column; }
@@ -1193,8 +1241,68 @@ body.edit-mode .slide.active [contenteditable="true"] {
     </div>
 </section>
 
+<!-- ============ SLIDE 20b · GYRO SIGNAL DEMO (live cube) ============ -->
+<section class="slide" id="s20demo" data-bg="light" data-eyebrow="Escena 4 · Giroscopio · Demo" data-num="21" data-theme="light">
+    <div class="slide-body">
+        <div class="left">
+            <div class="h reveal">Principio físico</div>
+            <h2 class="title reveal">La fuerza de Coriolis</h2>
+            <p class="body reveal">Adentro hay una masa que vibra constantemente en una dirección fija. Al rotar el sensor, aparece una fuerza perpendicular a esa vibración (la misma que curva las corrientes oceánicas). Ese empujón lateral se detecta como cambio de capacitancia y se convierte en <b>grados por segundo</b>.</p>
+            <div class="apps">
+                <div class="app reveal">· Estabilización de imagen en cámaras</div>
+                <div class="app reveal">· Control de actitud de drones</div>
+                <div class="app reveal">· Mandos de videojuegos</div>
+            </div>
+        </div>
+        <div class="right reveal">
+            <div class="gyro-demo">
+                <div class="gyro-controls">
+                    <div class="gyro-slider">
+                        <div class="row">
+                            <span class="axis-label">Pitch (Y)</span>
+                            <span class="val" id="gyroPitchVal">-20°</span>
+                        </div>
+                        <input type="range" id="gyroPitch" min="-180" max="180" step="1" value="-20">
+                    </div>
+                    <div class="gyro-slider">
+                        <div class="row">
+                            <span class="axis-label">Roll (X)</span>
+                            <span class="val" id="gyroRollVal">15°</span>
+                        </div>
+                        <input type="range" id="gyroRoll" min="-180" max="180" step="1" value="15">
+                    </div>
+                    <div class="gyro-slider">
+                        <div class="row">
+                            <span class="axis-label">Yaw (Z)</span>
+                            <span class="val" id="gyroYawVal">-35°</span>
+                        </div>
+                        <input type="range" id="gyroYaw" min="-180" max="180" step="1" value="-35">
+                    </div>
+                    <button class="demo-btn gyro-reset-btn" id="gyroResetBtn">Reset Orientation</button>
+                </div>
+                <div class="gyro-viewport" id="gyroViewport">
+                    <div class="gyro-cube" id="gyroCube">
+                        <div class="gyro-face front">FRONT</div>
+                        <div class="gyro-face back">BACK</div>
+                        <div class="gyro-face top">TOP</div>
+                        <div class="gyro-face bottom">BOTTOM</div>
+                        <div class="gyro-face left">LEFT</div>
+                        <div class="gyro-face right">RIGHT</div>
+                        <div class="gyro-axes">
+                            <div class="axis-origin"></div>
+                            <div class="axis axis-x"><span class="axis-label">X</span></div>
+                            <div class="axis axis-y"><span class="axis-label">Y</span></div>
+                            <div class="axis axis-z"><span class="axis-label">Z</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- ============ SLIDE 21 · GYRO CLIFFHANGER (drift) ============ -->
-<section class="slide" id="s21" data-bg="light" data-eyebrow="Escena 4 · Giroscopio" data-num="21" data-theme="light">
+<section class="slide" id="s21" data-bg="light" data-eyebrow="Escena 4 · Giroscopio" data-num="22" data-theme="light">
     <div class="slide-body">
         <div class="h reveal">El giro: deriva (drift)</div>
         <h2 class="title reveal">El giroscopio no da orientación. Da velocidad de rotación, y hay que sumarla en el tiempo.</h2>
@@ -1221,7 +1329,7 @@ body.edit-mode .slide.active [contenteditable="true"] {
 </section>
 
 <!-- ============ SLIDE 22 · GYRO CLOSE (chain in chorus) ============ -->
-<section class="slide" id="s22" data-bg="light" data-eyebrow="Escena 4 · Giroscopio" data-num="22" data-theme="light">
+<section class="slide" id="s22" data-bg="light" data-eyebrow="Escena 4 · Giroscopio" data-num="23" data-theme="light">
     <div class="slide-body">
         <h2 class="final reveal">Cuarto sentido adquirido.</h2>
         <p class="prompt reveal">"Y ahora sí, entre los cuatro: fenómeno físico → transductor → señal → ¿y qué falta?"</p>
@@ -1230,7 +1338,7 @@ body.edit-mode .slide.active [contenteditable="true"] {
 </section>
 
 <!-- ============ SLIDE 23 · INTERLUDIO ============ -->
-<section class="slide" id="s23" data-bg="light" data-eyebrow="Interludio" data-num="23" data-theme="light">
+<section class="slide" id="s23" data-bg="light" data-eyebrow="Interludio" data-num="24" data-theme="light">
     <div class="slide-body">
         <div class="h reveal">La pregunta que quedó pendiente</div>
         <p class="q reveal">¿De qué forma me vas a <em>entregar el dato</em>?</p>
@@ -1253,7 +1361,7 @@ body.edit-mode .slide.active [contenteditable="true"] {
 </section>
 
 <!-- ============ SLIDE 24 · PAUSA ÉTICA (privacy) ============ -->
-<section class="slide" id="s24" data-bg="light" data-eyebrow="Pausa ética · Privacidad" data-num="24" data-theme="light">
+<section class="slide" id="s24" data-bg="light" data-eyebrow="Pausa ética · Privacidad" data-num="25" data-theme="light">
     <div class="slide-body">
         <h2 class="title reveal">Los cuatro sensores midieron algo sobre una persona.</h2>
         <p class="body reveal">Si alguien tocó algo, qué tan cerca estaba, cómo se movió. En un sistema real de computación ubicua, esos mismos datos identifican hábitos, presencia, rutinas. Diseñar cómo se tratan y se almacenan no es un paso final del proyecto: es una decisión desde el primer sensor que se conecta.</p>
@@ -1266,7 +1374,7 @@ body.edit-mode .slide.active [contenteditable="true"] {
 </section>
 
 <!-- ============ SLIDE 25 · CIERRE (black bookend) ============ -->
-<section class="slide" id="s25" data-bg="dark" data-eyebrow="Cierre" data-num="25" data-theme="dark">
+<section class="slide" id="s25" data-bg="dark" data-eyebrow="Cierre" data-num="26" data-theme="dark">
     <div class="slide-body">
         <h2 class="title reveal">Si de esta clase se llevan solo tres cosas…</h2>
         <div class="items">
@@ -1288,7 +1396,7 @@ body.edit-mode .slide.active [contenteditable="true"] {
 </section>
 
 <!-- ============ SLIDE 26 · TABLA RESUMEN ============ -->
-<section class="slide" id="s26" data-bg="light" data-eyebrow="Tabla resumen" data-num="26" data-theme="light">
+<section class="slide" id="s26" data-bg="light" data-eyebrow="Tabla resumen" data-num="27" data-theme="light">
     <div class="slide-body">
         <h2 class="title reveal">Los cuatro sensores, en una línea cada uno</h2>
         <table class="reveal">
@@ -1358,7 +1466,7 @@ body.edit-mode .slide.active [contenteditable="true"] {
     <button id="prevBtn" title="Anterior (←)" aria-label="Diapositiva anterior">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
     </button>
-    <span class="deck-counter" id="deckCounter">1 / 26</span>
+    <span class="deck-counter" id="deckCounter">1 / 27</span>
     <button id="nextBtn" title="Siguiente (→)" aria-label="Siguiente diapositiva">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
     </button>
@@ -1396,7 +1504,7 @@ body.edit-mode .slide.active [contenteditable="true"] {
         chrome.innerHTML = `
             ${!isDark ? '<div class="chrome-topbar"></div>' : ''}
             <div class="chrome-eyebrow" style="color:${eyebrowColor}">${eyebrow}</div>
-            <div class="chrome-num" style="color:${dimColor}">${num} / 26</div>
+            <div class="chrome-num" style="color:${dimColor}">${num} / 27</div>
             <div class="chrome-footer" style="color:${dimColor}">UNIDAD 2 · COMPUTACIÓN UBICUA · ISWZ2401</div>
             <div class="chrome-logo">
                 ${isDark
@@ -1782,6 +1890,89 @@ const SlideEditor = {
             distanceCm = Math.min(400, distanceCm + (10 + Math.floor(Math.random() * 15)));
             renderDistance();
         });
+    }
+
+    // Slide 20b — gyro demo: pitch/roll/yaw sliders drive a live 3D cube
+    const gyroCube = document.getElementById('gyroCube');
+    const gyroPitch = document.getElementById('gyroPitch');
+    const gyroRoll = document.getElementById('gyroRoll');
+    const gyroYaw = document.getElementById('gyroYaw');
+    const gyroPitchVal = document.getElementById('gyroPitchVal');
+    const gyroRollVal = document.getElementById('gyroRollVal');
+    const gyroYawVal = document.getElementById('gyroYawVal');
+    const gyroResetBtn = document.getElementById('gyroResetBtn');
+    if (gyroCube && gyroPitch && gyroRoll && gyroYaw) {
+        // Each slider always spins the cube around ITS OWN currently-displayed axis
+        // (the red/green/blue arrow you see right now), no matter what the other two
+        // sliders are set to. A single fixed-order rotateX/Y/Z string can't do that —
+        // only the last-applied axis in such a chain stays body-relative, so the
+        // others visibly "stop tracking" once the others are non-zero. Instead we
+        // accumulate orientation as a matrix and, on every change, rotate it by just
+        // the delta around the axis in the CURRENT body frame — the same idea as a
+        // real gyroscope integrating angular rate into orientation over time.
+        let orientation = new DOMMatrix();
+        let last = { pitch: Number(gyroPitch.value), roll: Number(gyroRoll.value), yaw: Number(gyroYaw.value) };
+
+        const renderGyro = () => {
+            const pitch = Number(gyroPitch.value);
+            const roll = Number(gyroRoll.value);
+            const yaw = Number(gyroYaw.value);
+
+            if (pitch !== last.pitch) orientation.rotateAxisAngleSelf(1, 0, 0, pitch - last.pitch); // Y arrow (right)
+            if (yaw !== last.yaw) orientation.rotateAxisAngleSelf(0, 1, 0, yaw - last.yaw);          // Z arrow (down)
+            if (roll !== last.roll) orientation.rotateAxisAngleSelf(0, 0, 1, roll - last.roll);      // X arrow (front)
+            last = { pitch, roll, yaw };
+
+            gyroPitchVal.textContent = `${pitch}°`;
+            gyroRollVal.textContent = `${roll}°`;
+            gyroYawVal.textContent = `${yaw}°`;
+            gyroCube.style.transform = orientation.toString();
+        };
+        [gyroPitch, gyroRoll, gyroYaw].forEach((slider) => {
+            slider.addEventListener('input', renderGyro);
+        });
+        if (gyroResetBtn) {
+            gyroResetBtn.addEventListener('click', () => {
+                gyroCube.classList.add('gyro-animate');
+                gyroPitch.value = 0;
+                gyroRoll.value = 0;
+                gyroYaw.value = 0;
+                orientation = new DOMMatrix();
+                last = { pitch: 0, roll: 0, yaw: 0 };
+                renderGyro();
+                setTimeout(() => gyroCube.classList.remove('gyro-animate'), 400);
+            });
+        }
+
+        // Swipe left/right on the viewport also drives Y (Pitch) — a touch-friendly
+        // alternative to the slider, same instant, no-lag update.
+        const gyroViewport = document.getElementById('gyroViewport');
+        if (gyroViewport) {
+            const DEG_PER_PX = 0.5;
+            let dragging = false;
+            let dragStartX = 0;
+            let dragStartPitch = 0;
+            gyroViewport.addEventListener('pointerdown', (e) => {
+                dragging = true;
+                dragStartX = e.clientX;
+                dragStartPitch = Number(gyroPitch.value);
+                gyroViewport.setPointerCapture(e.pointerId);
+                gyroViewport.classList.add('is-dragging');
+            });
+            gyroViewport.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                const deltaX = e.clientX - dragStartX;
+                const next = Math.max(-180, Math.min(180, dragStartPitch + deltaX * DEG_PER_PX));
+                gyroPitch.value = next;
+                renderGyro();
+            });
+            const endDrag = () => { dragging = false; gyroViewport.classList.remove('is-dragging'); };
+            gyroViewport.addEventListener('pointerup', endDrag);
+            gyroViewport.addEventListener('pointercancel', endDrag);
+            gyroViewport.addEventListener('pointerleave', endDrag);
+        }
+
+        renderGyro();
     }
 
     // Slide 18 — Nyquist sampling simulator (original wave vs. unfiltered reconstruction)

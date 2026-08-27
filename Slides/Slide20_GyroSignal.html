@@ -538,13 +538,14 @@ img, video, canvas, svg {
 /* XYZ axes, origin at the cube's own center (0,0,0) */
 #s20 .gyro-axes { position: absolute; top: 75px; left: 75px; width: 0; height: 0; transform-style: preserve-3d; }
 #s20 .axis-origin { position: absolute; top: -4px; left: -4px; width: 8px; height: 8px; border-radius: 50%; background: #ffffff; border: 1px solid rgba(0,0,0,0.35); }
-#s20 .axis { position: absolute; top: -1.5px; left: 0; width: 100px; height: 3px; background: var(--ac); transform-origin: 0 50%; }
+#s20 .axis { position: absolute; top: -1.5px; left: 0; width: 200px; height: 3px; background: var(--ac); transform-origin: 0 50%; transform-style: preserve-3d; }
 #s20 .axis::after { content: ''; position: absolute; right: -8px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ac); }
 #s20 .axis .axis-label { position: absolute; right: -26px; top: 50%; transform: translateY(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 700; color: var(--ac); white-space: nowrap; }
 /* X = front (roll axis), Y = right (pitch axis), Z = down (yaw axis) — aerospace/AHRS convention */
 #s20 .axis-x { --ac: #FF5C7A; transform: rotateY(-90deg); }
 #s20 .axis-x .axis-label { transform: translateY(-50%) rotateY(90deg); }
-#s20 .axis-y { --ac: #22c55e; transform: rotate(180deg);}
+#s20 .axis-y { --ac: #22c55e; transform: rotate(180deg); }
+#s20 .axis-y .axis-label { transform: translateY(-50%) rotate(180deg); }
 #s20 .axis-z { --ac: #60a5fa; transform: rotate(90deg); }
 #s20 .axis-z .axis-label { transform: translateY(-50%) rotate(-90deg); }
 
@@ -765,9 +766,6 @@ body.edit-mode .slide.active [contenteditable="true"] {
                 <div class="app reveal">· Control de actitud de drones</div>
                 <div class="app reveal">· Mandos de videojuegos</div>
             </div>
-            <div class="sig-label">Tipo de señal</div>
-            <div class="sig-value">Bus digital<br>I2C / SPI</div>
-            <div class="sig-note">Casi no existe versión analógica en el mercado moderno.</div>
         </div>
         <div class="right reveal">
             <div class="gyro-demo">
@@ -821,7 +819,7 @@ body.edit-mode .slide.active [contenteditable="true"] {
 <nav class="standalone-nav">
     <a href="Slide19_GyroIntro.html">&larr; Anterior</a>
     <span>20 / 26</span>
-    <a href="Slide21_GyroCliffhanger.html">Siguiente &rarr;</a>
+    <a href="Slide20_GyroSignal_demo.html">Siguiente &rarr;</a>
 </nav>
 
 <script>
@@ -874,7 +872,7 @@ body.edit-mode .slide.active [contenteditable="true"] {
 /* File-to-file navigation: arrow keys move between the 26 standalone slides */
 (function initFileNav() {
     const prevHref = "Slide19_GyroIntro.html";
-    const nextHref = "Slide21_GyroCliffhanger.html";
+    const nextHref = "Slide20_GyroSignal_demo.html";
     document.addEventListener('keydown', (e) => {
         if (e.target.getAttribute && e.target.getAttribute('contenteditable') === 'true') return;
         if ((e.key === 'ArrowRight' || e.key === ' ') && nextHref) { e.preventDefault(); window.location.href = nextHref; }
@@ -957,14 +955,31 @@ body.edit-mode .slide.active [contenteditable="true"] {
     const gyroYawVal = document.getElementById('gyroYawVal');
     const gyroResetBtn = document.getElementById('gyroResetBtn');
     if (gyroCube && gyroPitch && gyroRoll && gyroYaw) {
+        // Each slider always spins the cube around ITS OWN currently-displayed axis
+        // (the red/green/blue arrow you see right now), no matter what the other two
+        // sliders are set to. A single fixed-order rotateX/Y/Z string can't do that —
+        // only the last-applied axis in such a chain stays body-relative, so the
+        // others visibly "stop tracking" once the others are non-zero. Instead we
+        // accumulate orientation as a matrix and, on every change, rotate it by just
+        // the delta around the axis in the CURRENT body frame — the same idea as a
+        // real gyroscope integrating angular rate into orientation over time.
+        let orientation = new DOMMatrix();
+        let last = { pitch: Number(gyroPitch.value), roll: Number(gyroRoll.value), yaw: Number(gyroYaw.value) };
+
         const renderGyro = () => {
-            const pitch = gyroPitch.value;
-            const roll = gyroRoll.value;
-            const yaw = gyroYaw.value;
+            const pitch = Number(gyroPitch.value);
+            const roll = Number(gyroRoll.value);
+            const yaw = Number(gyroYaw.value);
+
+            if (pitch !== last.pitch) orientation.rotateAxisAngleSelf(1, 0, 0, pitch - last.pitch); // Y arrow (right)
+            if (yaw !== last.yaw) orientation.rotateAxisAngleSelf(0, 1, 0, yaw - last.yaw);          // Z arrow (down)
+            if (roll !== last.roll) orientation.rotateAxisAngleSelf(0, 0, 1, roll - last.roll);      // X arrow (front)
+            last = { pitch, roll, yaw };
+
             gyroPitchVal.textContent = `${pitch}°`;
             gyroRollVal.textContent = `${roll}°`;
             gyroYawVal.textContent = `${yaw}°`;
-            gyroCube.style.transform = `rotateX(${pitch}deg) rotateY(${yaw}deg) rotateZ(${roll}deg)`;
+            gyroCube.style.transform = orientation.toString();
         };
         [gyroPitch, gyroRoll, gyroYaw].forEach((slider) => {
             slider.addEventListener('input', renderGyro);
@@ -975,6 +990,8 @@ body.edit-mode .slide.active [contenteditable="true"] {
                 gyroPitch.value = 0;
                 gyroRoll.value = 0;
                 gyroYaw.value = 0;
+                orientation = new DOMMatrix();
+                last = { pitch: 0, roll: 0, yaw: 0 };
                 renderGyro();
                 setTimeout(() => gyroCube.classList.remove('gyro-animate'), 400);
             });
