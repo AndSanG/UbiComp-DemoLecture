@@ -830,28 +830,79 @@ body.edit-mode .slide.active [contenteditable="true"] {
     <div class="slide-body">
         <h2 class="title reveal">Ya saben hablarle a esta placa.</h2>
         <p class="sub reveal">La configuraron, le mandaron datos por serial, la conectaron con Python. Lo único que le ha faltado es algo que valga la pena reportar. Hoy se lo damos.</p>
-        <div class="roadmap">
-            <div class="stop reveal">
-                <div class="tag">Sesión 23</div>
-                <div class="desc">Hoy</div>
+        <div class="content-row">
+            <div class="roadmap">
+                <div class="stop reveal">
+                    <div class="tag">Sesión 23</div>
+                    <div class="desc">Hoy</div>
+                </div>
+                <div class="stop reveal">
+                    <div class="tag">Sesión 24</div>
+                    <div class="desc">Estos datos viajan a Python para graficarse.</div>
+                </div>
+                <div class="stop reveal">
+                    <div class="tag">Unidad 3</div>
+                    <div class="desc">Acelerómetro + giroscopio: base del laboratorio de fusión de sensores (AHRS) en Unity.</div>
+                </div>
+                <div class="stop reveal">
+                    <div class="tag">Sesión 30</div>
+                    <div class="desc">Evaluación práctica de los cuatro sensores: 25% del Progreso 2.</div>
+                </div>
             </div>
-            <div class="arrow reveal">→</div>
-            <div class="stop reveal">
-                <div class="tag">Sesión 24</div>
-                <div class="desc">Estos datos viajan a Python para graficarse.</div>
-            </div>
-            <div class="arrow reveal">→</div>
-            <div class="stop reveal">
-                <div class="tag">Unidad 3</div>
-                <div class="desc">Acelerómetro + giroscopio: base del laboratorio de fusión de sensores (AHRS) en Unity.</div>
-            </div>
-            <div class="arrow reveal">→</div>
-            <div class="stop reveal">
-                <div class="tag">Sesión 30</div>
-                <div class="desc">Evaluación práctica de los cuatro sensores: 25% del Progreso 2.</div>
+            <div class="stack reveal">
+                <div class="stack-panel">
+                    <div class="stack-title">Arquitectura IoT</div>
+                    <div class="stack-box">
+                        <div class="stage-label">Stage 4 · Application &amp; Cloud</div>
+                        <div class="stage-items">
+                            <span class="chip">User Dashboards</span>
+                            <span class="chip">Machine Learning</span>
+                            <span class="chip">Cloud Databases</span>
+                        </div>
+                    </div>
+                    <div class="stack-link">
+                        <span class="arrow-up">▲</span>
+                        <span class="link-label">Secure Web API (HTTPS / MQTT)</span>
+                    </div>
+                    <div class="stack-box">
+                        <div class="stage-label">Stage 3 · Edge Processing</div>
+                        <div class="stage-items">
+                            <span class="chip">Data Filtering</span>
+                            <span class="chip">Local Analytics</span>
+                            <span class="chip">Alert Triggers</span>
+                        </div>
+                    </div>
+                    <div class="stack-link">
+                        <span class="arrow-up">▲</span>
+                        <span class="link-label">Internet Uplink (5G / Fiber / Wi-Fi)</span>
+                    </div>
+                    <div class="stack-box">
+                        <div class="stage-label">Stage 2 · Connectivity &amp; Gateways</div>
+                        <div class="stage-items">
+                            <span class="chip">Protocol Translation</span>
+                            <span class="chip">Data Aggregation</span>
+                            <span class="chip">Firewalls</span>
+                        </div>
+                    </div>
+                    <div class="stack-link">
+                        <span class="arrow-up">▲</span>
+                        <span class="link-label">Local Mesh Network (BLE / Zigbee / LoRa)</span>
+                    </div>
+                    <div class="stack-box emphasis">
+                        <div class="stage-label">Stage 1 · Perception Layer</div>
+                        <div class="stage-items">
+                            <span class="chip">Sensors (Data Input)</span>
+                            <span class="chip">Actuators (Physical Action)</span>
+                        </div>
+                    </div>
+                    <div class="stack-env">
+                        <span class="arrow-down">▼</span>
+                        <span class="env-label">Physical Environment (Real World)</span>
+                    </div>
+                </div>
             </div>
         </div>
-        <p class="footer-quote reveal">"Todo lo de hoy vuelve a aparecer, dos veces más, antes de que termine el curso."</p>
+        <p class="footer-quote reveal">"Todo lo de hoy vuelve a aparecer antes de que termine el curso."</p>
     </div>
 </section>
 
@@ -861,17 +912,35 @@ body.edit-mode .slide.active [contenteditable="true"] {
         <h2 class="title reveal">Un toque, contado como física pura</h2>
         <p class="lede reveal">La cadena por la que un fenómeno físico pasa para convertirse en algo que la placa entiende es siempre la misma, sin importar el sensor.</p>
         <div class="chain">
-            <div class="box accent reveal"><div class="t">Fenómeno<br>físico</div></div>
+            <div class="box accent reveal">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <div class="t">Fenómeno<br>físico</div>
+            </div>
             <div class="link reveal">→</div>
-            <div class="box reveal"><div class="t">Transductor</div></div>
+            <div class="box reveal">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="8" rx="4"></rect><circle cx="12" cy="10" r="3.2"></circle><circle cx="12" cy="10" r="1" fill="currentColor" stroke="none"></circle><path d="M9 14Q12 16.5 15 14"></path><path d="M7 17.5Q12 20.5 17 17.5"></path><path d="M5 21Q12 24 19 21"></path></svg>
+                <div class="t">Sensor<br>(transductor)</div>
+            </div>
             <div class="link reveal">→</div>
-            <div class="box reveal"><div class="t">Señal<br>eléctrica cruda</div></div>
+            <div class="box reveal">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12C2 5 7 5 8 12C9 19 15 19 16 12C17 5 22 5 23 12"></path></svg>
+                <div class="t">Señal<br>eléctrica cruda</div>
+            </div>
             <div class="link reveal">→</div>
-            <div class="box dim reveal"><div class="t">(Acondiciona-<br>miento)</div></div>
+            <div class="box reveal">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"><polyline points="1,12 4,12 4,4 8,4 8,12 12,12 12,20 16,20 16,12 20,12 20,4 23,4 23,12"></polyline></svg>
+                <div class="t">(Acondiciona-<br>miento)</div>
+            </div>
             <div class="link reveal">→</div>
-            <div class="box reveal"><div class="t">Microcon-<br>trolador</div></div>
+            <div class="box reveal">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+                <div class="t">Microcon-<br>trolador</div>
+            </div>
             <div class="link reveal">→</div>
-            <div class="box accent reveal"><div class="t">Interpre-<br>tación</div></div>
+            <div class="box accent reveal">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                <div class="t">Interpre-<br>tación</div>
+            </div>
         </div>
         <p class="callback reveal">"Cámbienle solo la primera casilla. La cadena entera sigue siendo válida."</p>
         <div class="questions">
@@ -954,20 +1023,23 @@ body.edit-mode .slide.active [contenteditable="true"] {
 <section class="slide" id="s08" data-bg="light" data-eyebrow="Escena 1 · Tacto" data-num="8" data-theme="light">
     <div class="slide-body">
         <div class="row">
-            <div class="col">
-                <div class="h reveal">Aplicación real</div>
-                <div class="apps">
-                    <div class="app reveal">Botones de un microondas</div>
-                    <div class="app reveal">El panel de un ascensor</div>
-                    <div class="app reveal">Pantallas táctiles (versión multitáctil del mismo principio)</div>
+            <div class="content">
+                <div class="apps-section">
+                    <div class="h reveal">Aplicación real</div>
+                    <div class="apps">
+                        <div class="app reveal">Botones de un microondas</div>
+                        <div class="app reveal">El panel de un ascensor</div>
+                        <div class="app reveal">Pantallas táctiles (versión multitáctil del mismo principio)</div>
+                    </div>
                 </div>
-            </div>
-            <div class="col">
                 <div class="twist reveal">
                     <div class="h">El giro: rebote (debounce)</div>
                     <div class="twist-title">Una sola transición, varias lecturas</div>
                     <div class="twist-body">Toquen el sensor una sola vez: en pantalla debería verse una sola transición. Muchas veces aparecen varias, ruidosas. No es un defecto de este sensor: le pasa a cualquier sensor digital que reacciona a un evento físico, incluido el teclado en el que se toma apuntes. Se resuelve con un pequeño <em>delay</em> en el firmware.</div>
                 </div>
+            </div>
+            <div class="image-col reveal">
+                <img src="img/buttonpress.png" alt="Diagrama de voltaje del rebote de un interruptor: fluctuaciones antes de estabilizarse en 5V">
             </div>
         </div>
     </div>
@@ -978,9 +1050,9 @@ body.edit-mode .slide.active [contenteditable="true"] {
     <div class="slide-body">
         <div class="h reveal">Alternativas</div>
         <div class="alts">
-            <div class="alt reveal"><b>Interruptor mecánico</b>Más simple, inmune a la humedad, se desgasta con el uso.</div>
-            <div class="alt reveal"><b>Sensor resistivo</b>Funciona sin necesidad de un dedo conductor, pero es más lento.</div>
-            <div class="alt reveal"><b>Infrarrojo de proximidad</b>Ni siquiera hay que tocar el sensor.</div>
+            <div class="alt reveal"><b>Interruptor mecánico</b>Más simple, inmune a la humedad, se desgasta con el uso.<div class="alt-img"><img src="img/s9sensor1.jpg" alt="Interruptor mecánico"></div></div>
+            <div class="alt reveal"><b>Sensor resistivo</b>Funciona sin necesidad de un dedo conductor, pero es más lento.<div class="alt-img"><img src="img/s9sensor2.jpg" alt="Sensor resistivo"></div></div>
+            <div class="alt reveal"><b>Infrarrojo de proximidad</b>Ni siquiera hay que tocar el sensor, pero ese es otro sentido.<div class="alt-img"><img src="img/s9sensor3.jpg" alt="Sensor infrarrojo de proximidad"></div></div>
         </div>
         <div class="close">
             <div class="chain-line reveal">Fenómeno: un dedo · Transductor: electrodo capacitivo · Señal: HIGH / LOW</div>
@@ -1018,21 +1090,33 @@ body.edit-mode .slide.active [contenteditable="true"] {
     <div class="slide-body">
         <div class="h reveal">Principio 1 · tiempo de vuelo</div>
         <h2 class="title reveal">Un eco: emitir, rebotar, medir el tiempo</h2>
-        <p class="body reveal">Se emite un pulso ultrasónico de 40 kHz, se mide cuánto tarda en rebotar y regresar, y como ya se conoce la velocidad del sonido, ese tiempo se convierte directamente en distancia.</p>
-        <div class="code reveal">distance = duration * 0.034 / 2;</div>
-        <div class="demo-row reveal">
-            <div class="demo-readout">
-                <span class="demo-label">Lectura en vivo</span>
-                <span class="demo-value" id="distValue">32 cm</span>
+        <div class="row reveal">
+            <div class="left">
+                <p class="body">Se emite un pulso ultrasónico de 40 kHz, se mide cuánto tarda en rebotar y regresar, y como ya se conoce la velocidad del sonido, ese tiempo se convierte directamente en distancia.</p>
+                <div class="code">distance = duration * 0.034 / 2;</div>
+                <div class="sim">
+                    <div class="sim-head">
+                        <span class="sim-label">Objeto frente al sensor</span>
+                        <span class="sim-value" id="distVal">300 cm</span>
+                    </div>
+                    <div class="sim-stage" id="distStage">
+                        <div class="sim-sensor"><span class="sim-sensor-dot"></span></div>
+                        <div class="sim-wave sim-wave-out" id="distWaveOut"></div>
+                        <div class="sim-wave sim-wave-back" id="distWaveBack"></div>
+                        <div class="sim-object hint" id="distObject"></div>
+                    </div>
+                    <p class="sim-hint">Arrastra el objeto para simular la distancia</p>
+                </div>
             </div>
-            <div class="demo-controls">
-                <button type="button" class="demo-btn" id="distFarBtn">Alejar mano</button>
-                <button type="button" class="demo-btn" id="distNearBtn">Acercar mano</button>
+            <div class="right">
+                <div class="term">
+                    <div class="term-head">Serial Monitor<span class="term-live-dot"></span></div>
+                    <div id="distLog">
+                        <div class="term-line boot">=== void loop() iniciado ===</div>
+                        <div class="term-line">Distance: 300.00 cm</div>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="scale reveal">
-            <div class="scale-tag">Escalando la idea</div>
-            <div class="scale-body">El mismo principio, cambiando sonido por luz y un solo punto por muchos ángulos a la vez, es <b>LiDAR</b>: lo que usa un carro autónomo para construir un mapa de su entorno.</div>
         </div>
     </div>
 </section>
@@ -1040,15 +1124,25 @@ body.edit-mode .slide.active [contenteditable="true"] {
 <!-- ============ SLIDE 12 · DISTANCE TRIANGULATION (key moment) ============ -->
 <section class="slide" id="s12" data-bg="light" data-eyebrow="Escena 2 · Distancia" data-num="12" data-theme="light">
     <div class="slide-body">
-        <div class="key-tag reveal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"></path></svg> Momento clave de la sesión</div>
-        <div class="h reveal">Principio 2 · triangulación óptica (Sharp GP2Y0E03)</div>
-        <h2 class="title reveal">Un ángulo, no un cronómetro</h2>
-        <p class="body reveal">Se emite un haz infrarrojo en un ángulo fijo, y es el ángulo con el que ese haz rebota sobre un detector interno lo que codifica la distancia. Ningún tiempo se mide en este principio.</p>
-        <div class="insight reveal">
-            <div class="insight-quote">El mismo sensor entrega el mismo dato, al mismo tiempo, de dos formas distintas.</div>
-            <div class="pins">
-                <div class="pin">Un pin: voltaje analógico continuo</div>
-                <div class="pin">Otro pin: la misma medición, digitalizada por I2C</div>
+        <div class="row">
+            <div class="left">
+                <div class="h reveal">Principio 2 · triangulación óptica (Sharp GP2Y0E03)</div>
+                <h2 class="title reveal">Un ángulo, no un cronómetro</h2>
+                <p class="body reveal">Se emite un haz infrarrojo en un ángulo fijo, y es el ángulo con el que ese haz rebota sobre un detector interno lo que codifica la distancia. Ningún tiempo se mide en este principio.</p>
+
+                <div class="scale reveal">
+                    <div class="scale-tag">Escalando la idea</div>
+                    <div class="scale-body">El mismo principio aplicado a varios haces a la vez, es <b>LiDAR</b>: lo que usa un carro autónomo para construir un mapa de su entorno.</div>
+                </div>
+                <div class="scale reveal">
+                    <div class="scale-tag">Un chip dos salidas</div>
+                    <div class="scale-body">Salidas analogica y Digital. Señal analogica cruda usando un pin analogico y digitalizada por pines de comunicación serial I2C</div>
+                </div>
+            </div>
+            <div class="right reveal">
+                <div class="diagram">
+                    <img src="img/s12optico.webp" alt="Diagrama de triangulación óptica: LED IR y detector sensible a la posición, con distancia mínima y máxima marcadas">
+                </div>
             </div>
         </div>
     </div>
@@ -1058,20 +1152,23 @@ body.edit-mode .slide.active [contenteditable="true"] {
 <section class="slide" id="s13" data-bg="light" data-eyebrow="Escena 2 · Distancia" data-num="13" data-theme="light">
     <div class="slide-body">
         <div class="row">
-            <div class="col">
-                <div class="h reveal">Aplicación real</div>
-                <div class="apps">
-                    <div class="app reveal">Sensores de estacionamiento</div>
-                    <div class="app reveal">Evasión de obstáculos en robótica</div>
-                    <div class="app reveal">Medición de nivel de líquidos</div>
-                    <div class="app reveal">Grifos automáticos</div>
+            <div class="col apps-col">
+                <div class="apps-section">
+                    <div class="h reveal">Aplicación real</div>
+                    <div class="apps">
+                        <div class="app reveal">Sensores de estacionamiento</div>
+                        <div class="app reveal">Evasión de obstáculos en robótica</div>
+                        <div class="app reveal">Medición de nivel de líquidos</div>
+                        <div class="app reveal">Grifos automáticos</div>
+                    </div>
                 </div>
             </div>
-            <div class="col">
-                <div class="case reveal">
-                    <div class="h">Caso real</div>
-                    <div class="case-title">Monitoreo de una caja de engranajes de aerogenerador</div>
-                    <div class="case-body">Elegir entre los ADC <b>AD7606</b> y <b>AD7771</b> para distintos grupos de canales de sensores, según qué tan rápido y qué tan preciso necesitaba ser cada canal. Elegir un sensor de distancia para un proyecto de clase es la misma pregunta, en miniatura: precisión, costo, o condiciones ambientales específicas.</div>
+            <div class="col lidar-col">
+                <div class="lidar-gallery">
+                    <div class="img-box reveal"><img src="img/s13lidar1.png" alt="Simulación de detección LiDAR: peatón, ciclista y vehículo identificados por cajas delimitadoras"></div>
+                    <div class="img-box reveal"><img src="img/s13lidar2.jpg" alt="Unidad LiDAR montada en el techo de un vehículo autónomo Waymo"></div>
+                    <div class="img-box reveal"><img src="img/s13lidar3.png" alt="Robot aspiradora con LiDAR mapeando una habitación mediante líneas láser"></div>
+                    <div class="img-box reveal"><img src="img/s13lidar4.jpeg" alt="Vista desde un vehículo autónomo detectando y siguiendo otros autos en la carretera"><span class="x-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></div>
                 </div>
             </div>
         </div>
@@ -1094,7 +1191,7 @@ body.edit-mode .slide.active [contenteditable="true"] {
                 <svg width="39" height="39" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="4" x2="3" y2="20"></line><path d="M3 6l4 2-4 2 4 2-4 2 4 2-4 2"></path><rect x="14" y="8" width="7" height="7" rx="1"></rect></svg>
                 SENSOR_03 · MPU-6050
             </div>
-            <h2 class="title reveal">Acelerómetro: cuando el sentido puede mentir</h2>
+            <h2 class="title reveal">Acelerómetro: un sentido que miente, ¿o no? </h2>
             <p class="sub reveal">La placa empieza a sentir su propio movimiento, no ya el mundo a su alrededor.</p>
         </div>
         <div class="right reveal">
@@ -1109,16 +1206,25 @@ body.edit-mode .slide.active [contenteditable="true"] {
     <div class="slide-body">
         <div class="h reveal">Tipo de señal</div>
         <h2 class="title reveal">Mismo fenómeno, dos formas de salida</h2>
-        <div class="compare">
-            <div class="cmp reveal">
-                <div class="chip">ADXL335</div>
-                <div class="out">Voltaje analógico por eje</div>
-                <div class="note">Barato, salida continua, un pin por eje.</div>
+        <p class="body reveal">Masa suspendida por resortes en des/aceleración pierde sincronía.</p>
+        <div class="row">
+            <div class="left">
+                <div class="compare">
+                    <div class="cmp reveal">
+                        <div class="chip">ADXL335 - Acelerometro dedicado</div>
+                        <div class="out">Voltaje analógico, un pin por eje para frecuencias en el orden de 50 Hz.</div>
+                        <div class="note">Mayor velocidad de lectura, menor consumo de energía.</div>
+                        <div class="note">Se usa en airbags.</div>
+                    </div>
+                    <div class="cmp reveal">
+                        <div class="chip">MPU-6050 - Unidad de Medición Inercial (hoy)</div>
+                        <div class="out">Digital, por I2C. Frecuencia de muestreo de 1 kHz. Además entrega rotación.</div>
+                        <div class="note">Dato ya digitalizado, un solo bus para los tres ejes.</div>
+                    </div>
+                </div>
             </div>
-            <div class="cmp reveal">
-                <div class="chip">MPU-6050 (hoy)</div>
-                <div class="out">Digital, por I2C</div>
-                <div class="note">Dato ya digitalizado, un solo bus para los tres ejes.</div>
+            <div class="right">
+                <img src="img/s16cinturon.jpeg" alt="Cinturón o dispositivo portátil con acelerómetro">
             </div>
         </div>
         <div class="apps">
@@ -1137,8 +1243,8 @@ body.edit-mode .slide.active [contenteditable="true"] {
             <div class="h reveal">Pregunta con trampa</div>
             <p class="q reveal">Si esta placa cae en caída libre, ¿qué le pasa a la lectura del acelerómetro?</p>
             <div class="ans reveal" id="s17Ans">
-                <div class="ans-lead" id="s17AnsLead"><span class="ans-lead-hint">Toca para ver la respuesta →</span><span class="ans-lead-answer">Prácticamente cero.</span></div>
-                <p class="ans-body">Un acelerómetro no mide «aceleración» en el sentido intuitivo: mide la suma de la aceleración real y la gravedad. En reposo, esa suma es distinta de cero porque la gravedad sigue tirando hacia abajo. En caída libre, gravedad y aceleración se cancelan. El sensor, por sí solo, no puede distinguir reposo de caída.</p>
+                <div class="ans-lead" id="s17AnsLead"><span class="ans-lead-hint">Toca para ver la respuesta →</span><span class="ans-lead-answer">Idealmente cero. El sensor no esta mintiendo, considera la gravedad.</span></div>
+                <p class="ans-body">La respuesta correcta: idealmente cero. Un acelerómetro mide la suma de la aceleración del objeto y la reacción a la gravedad. En reposo sobre la mesa, esa suma no es cero: es 1 g, porque la gravedad sigue tirando hacia abajo. En caída libre, gravedad y aceleración se cancelan, y la lectura cae a cero. Ahí está lo importante: reposo es 1 g, caída es cero. El sensor no puede, por sí solo, distinguir la caída libre de estar flotando sin gravedad: en ambos casos, la lectura es la misma. Y existen casos donde al caer rotando la suma es distinta de cero, pero ahí nos ayuda el siguiente sentido.</p>
             </div>
         </div>
         <div class="right">
@@ -1161,14 +1267,15 @@ body.edit-mode .slide.active [contenteditable="true"] {
         <div class="left">
             <div class="h reveal">Caso real</div>
             <h2 class="title reveal">Vibración de una caja de engranajes, y el teorema de Nyquist</h2>
-            <p class="body reveal">El mismo proyecto del aerogenerador capturó vibración entre 0.5 Hz y 20 kHz con un acelerómetro de tres ejes. Nyquist exige muestrear al menos al doble de la frecuencia más alta de interés.</p>
+            <p class="body reveal">En un aerogenerador que capturó vibración entre 0.5 Hz y 10 kHz con un acelerómetro de tres ejes. Nyquist exige muestrear al menos al doble de la frecuencia más alta de interés. MPU-6050 no tiene nada que hacer aquí, necesitamos uno que cumpla con:</p>
             <div class="spec-row">
-                <div class="spec reveal">20 kHz de interés</div>
+                <div class="spec reveal">10 kHz de interés</div>
                 <div class="spec reveal">ADC de 16 bits</div>
-                <div class="spec reveal">200 kSPS</div>
+                <div class="spec reveal">20.1 kSPS</div>
+                <div class="spec reveal">Comunicación SPI</div>
             </div>
-            <p class="body reveal">Un ADC más lento no habría fallado de forma obvia: habría entregado un número, tranquilamente, pero ese número habría representado una vibración falsa, más baja de lo real. Ese fenómeno se llama <b>aliasing</b>.</p>
-            <div class="close reveal">Tercer sentido adquirido, con una advertencia: este sentido, solo, puede confundirse a sí mismo.</div>
+            <p class="body reveal">Un acelerometro más lento no habría fallado de forma obvia: habría entregado un número, tranquilamente, pero ese número habría representado una vibración falsa, más baja de lo real. Ese fenómeno se llama <b>aliasing</b>.</p>
+            <div class="close reveal">Tercer sentido adquirido, con una advertencia: este sentido, solo, puede "mentir".</div>
         </div>
         <div class="right reveal">
             <div class="sim-head">Simulador &middot; Teorema de Nyquist</div>
@@ -1209,13 +1316,10 @@ body.edit-mode .slide.active [contenteditable="true"] {
                 SENSOR_04 · MPU-6050 (mismo chip)
             </div>
             <h2 class="title reveal">Giroscopio: el sentido que no pidió cables nuevos</h2>
-            <p class="sub reveal">El giroscopio vive en el mismo chip que el acelerómetro que acabamos de ver. Un solo componente, dos sentidos.</p>
+            <p class="sub reveal">El giroscopio vive en el mismo chip que el acelerómetro que acabamos de ver. Un solo componente, misma señal digital, dos sentidos. </p>
         </div>
-        <div class="right">
-            <div class="same-chip reveal">
-                <div class="n">Nada nuevo que cablear</div>
-                <div class="b">MPU-6050</div>
-            </div>
+        <div class="right reveal">
+            <img src="img/s19MEMS.gif" alt="Estructura MEMS de un giroscopio en funcionamiento" style="width:100%; max-width:480px; border-radius:15px; border:1px solid var(--line);">
         </div>
     </div>
 </section>
@@ -1233,10 +1337,9 @@ body.edit-mode .slide.active [contenteditable="true"] {
                 <div class="app reveal">· Mandos de videojuegos</div>
             </div>
         </div>
-        <div class="right reveal">
-            <div class="sig-label">Tipo de señal</div>
-            <div class="sig-value">Bus digital<br>I2C / SPI</div>
-            <div class="sig-note">Casi no existe versión analógica en el mercado moderno.</div>
+        <div class="media reveal">
+            <img src="img/s20mass.gif" alt="Masa vibrante dentro del giroscopio MEMS">
+            <img src="img/s20vel.gif" alt="Fuerza de Coriolis convertida en velocidad angular">
         </div>
     </div>
 </section>
@@ -1244,16 +1347,6 @@ body.edit-mode .slide.active [contenteditable="true"] {
 <!-- ============ SLIDE 20b · GYRO SIGNAL DEMO (live cube) ============ -->
 <section class="slide" id="s20demo" data-bg="light" data-eyebrow="Escena 4 · Giroscopio · Demo" data-num="21" data-theme="light">
     <div class="slide-body">
-        <div class="left">
-            <div class="h reveal">Principio físico</div>
-            <h2 class="title reveal">La fuerza de Coriolis</h2>
-            <p class="body reveal">Adentro hay una masa que vibra constantemente en una dirección fija. Al rotar el sensor, aparece una fuerza perpendicular a esa vibración (la misma que curva las corrientes oceánicas). Ese empujón lateral se detecta como cambio de capacitancia y se convierte en <b>grados por segundo</b>.</p>
-            <div class="apps">
-                <div class="app reveal">· Estabilización de imagen en cámaras</div>
-                <div class="app reveal">· Control de actitud de drones</div>
-                <div class="app reveal">· Mandos de videojuegos</div>
-            </div>
-        </div>
         <div class="right reveal">
             <div class="gyro-demo">
                 <div class="gyro-controls">
@@ -1333,7 +1426,37 @@ body.edit-mode .slide.active [contenteditable="true"] {
     <div class="slide-body">
         <h2 class="final reveal">Cuarto sentido adquirido.</h2>
         <p class="prompt reveal">"Y ahora sí, entre los cuatro: fenómeno físico → transductor → señal → ¿y qué falta?"</p>
-        <div class="answer label reveal">(la clase completa: microcontrolador, interpretación)</div>
+        <div class="chain">
+            <div class="box reveal">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <div class="t">Fenómeno<br>físico</div>
+            </div>
+            <div class="link reveal">→</div>
+            <div class="box reveal">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="8" rx="4"></rect><circle cx="12" cy="10" r="3.2"></circle><circle cx="12" cy="10" r="1" fill="currentColor" stroke="none"></circle><path d="M9 14Q12 16.5 15 14"></path><path d="M7 17.5Q12 20.5 17 17.5"></path><path d="M5 21Q12 24 19 21"></path></svg>
+                <div class="t">Sensor<br>(transductor)</div>
+            </div>
+            <div class="link reveal">→</div>
+            <div class="box reveal">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12C2 5 7 5 8 12C9 19 15 19 16 12C17 5 22 5 23 12"></path></svg>
+                <div class="t">Señal<br>eléctrica cruda</div>
+            </div>
+            <div class="link reveal">→</div>
+            <div class="box reveal">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"><polyline points="1,12 4,12 4,4 8,4 8,12 12,12 12,20 16,20 16,12 20,12 20,4 23,4 23,12"></polyline></svg>
+                <div class="t">(Acondiciona-<br>miento)</div>
+            </div>
+            <div class="link reveal">→</div>
+            <div class="box accent reveal">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+                <div class="t">Microcon-<br>trolador</div>
+            </div>
+            <div class="link reveal">→</div>
+            <div class="box accent reveal">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                <div class="t">Interpre-<br>tación</div>
+            </div>
+        </div>
     </div>
 </section>
 
