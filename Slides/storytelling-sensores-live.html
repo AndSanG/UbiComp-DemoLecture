@@ -265,15 +265,36 @@ img, video, canvas, svg {
 #s06 .part svg { color: var(--red); }
 #s06 .title { font-size: 63px; font-weight: 700; line-height: 1.16; margin: 0 0 30px; max-width: 960px; color: var(--ink); }
 #s06 .sub { font-size: 29px; color: var(--ink-soft); line-height: 1.55; max-width: 840px; }
-#s06 .right { flex: 1; }
-#s06 .term { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 33px 36px; }
-#s06 .term-head { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.05em; color: var(--dim); margin-bottom: 24px; text-transform: uppercase; display: flex; align-items: center; }
-#s06 .term-line { font-family: 'IBM Plex Mono', monospace; font-size: 23px; color: var(--dim); line-height: 2; }
-#s06 .term-line.on { color: var(--red); font-weight: 500; }
+#s06 .right { flex: 1; display: flex; align-items: center; gap: 36px; }
+#s06 .term {
+    width: 480px;
+    height: 300px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: #0c0c0d;
+    border: 1px solid var(--dark-line);
+    border-radius: 9px;
+    padding: 30px 33px;
+    box-shadow: 0 24px 48px -24px rgba(0,0,0,0.35);
+}
+#s06 .term-head { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.05em; color: rgba(255,255,255,0.45); margin-bottom: 18px; text-transform: uppercase; display: flex; align-items: center; flex-shrink: 0; }
+#s06 #touchLog {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+#s06 #touchLog::-webkit-scrollbar { width: 6px; }
+#s06 #touchLog::-webkit-scrollbar-track { background: transparent; }
+#s06 #touchLog::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 3px; }
+#s06 .term-line { font-family: 'IBM Plex Mono', monospace; font-size: 20px; color: rgba(255,255,255,0.72); line-height: 1.4; white-space: pre-wrap; }
+#s06 .term-line.on { color: #FF5C7A; font-weight: 500; }
 #s06 .touch-pad {
-    display: block;
     width: 192px; height: 192px;
-    margin: 36px auto 0;
+    flex-shrink: 0;
+    margin: 0;
     border-radius: 50%;
     border: none;
     background: var(--red);
