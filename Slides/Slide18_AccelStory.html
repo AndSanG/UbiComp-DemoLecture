@@ -475,14 +475,36 @@ img, video, canvas, svg {
 /* ===========================================
    SLIDE 18 — ACCEL STORY (Nyquist)
    =========================================== */
-#s18 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
+#s18 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; gap: 66px; align-items: stretch; }
+#s18 .left { flex: 1.05; display: flex; flex-direction: column; min-width: 0; }
 #s18 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 24px; }
-#s18 .title { font-size: 42px; font-weight: 700; margin: 0 0 30px; max-width: 1260px; color: var(--ink); }
-#s18 .body { font-size: 25px; line-height: 1.65; color: var(--ink-soft); max-width: 1200px; margin-bottom: 21px; }
+#s18 .title { font-size: 38px; font-weight: 700; margin: 0 0 27px; line-height: 1.2; color: var(--ink); }
+#s18 .body { font-size: 22px; line-height: 1.6; color: var(--ink-soft); margin-bottom: 21px; }
 #s18 .body b { color: var(--red); }
-#s18 .spec-row { display: flex; gap: 24px; margin: 33px 0 45px; }
-#s18 .spec { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; color: var(--red); border: 1px solid var(--red-border); border-radius: 30px; padding: 12px 24px; }
-#s18 .close { margin-top: auto; border-top: 1px solid var(--line); padding-top: 39px; font-size: 33px; font-weight: 700; color: var(--ink); }
+#s18 .spec-row { display: flex; flex-wrap: wrap; gap: 15px; margin: 27px 0 39px; }
+#s18 .spec { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 19px; font-weight: 600; color: var(--red); border: 1px solid var(--red-border); border-radius: 30px; padding: 10px 20px; }
+#s18 .close { margin-top: auto; border-top: 1px solid var(--line); padding-top: 33px; font-size: 28px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+
+/* Nyquist sampling simulator (right column) */
+#s18 .right { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--panel); border-radius: 15px; padding: 33px 36px; display: flex; flex-direction: column; }
+#s18 .sim-head { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 20px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--dim); margin-bottom: 21px; }
+#s18 .sim-control { margin-bottom: 18px; }
+#s18 .sim-control-label { display: flex; align-items: baseline; justify-content: space-between; font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 18px; color: var(--ink-soft); margin-bottom: 9px; }
+#s18 .sim-value { font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 600; color: var(--red); }
+#s18 .sim-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 4px; background: var(--dashed); accent-color: var(--red); cursor: pointer; }
+#s18 .sim-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 17px; height: 17px; border-radius: 50%; background: var(--red); cursor: pointer; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+#s18 .sim-slider::-moz-range-thumb { width: 17px; height: 17px; border-radius: 50%; background: var(--red); cursor: pointer; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+#s18 .sim-panel { margin-top: 15px; }
+#s18 .sim-panel-label { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim2); margin-bottom: 6px; }
+#s18 .sim-wave { display: block; width: 100%; height: 72px; background: #ffffff; border: 1px solid var(--line); border-radius: 6px; }
+#s18 .sim-wave .orig-line { fill: none; stroke: var(--red); stroke-width: 2.5; }
+#s18 .sim-wave .ghost-line { fill: none; stroke: var(--dim); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: 0.55; }
+#s18 .sim-wave .samp-line { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+#s18 .sim-wave .samp-dot { fill: var(--red); }
+#s18 .sim-status { margin-top: 18px; border-radius: 9px; padding: 15px 18px; font-size: 16px; line-height: 1.5; font-weight: 500; border-left: 4px solid; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+#s18 .sim-status.ok { background: rgba(34,197,94,0.08); border-color: #22c55e; color: #15803d; }
+#s18 .sim-status.alias { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+#s18 .sim-foot { margin-top: 12px; font-size: 14px; color: var(--dim); line-height: 1.5; }
 
 /* ===========================================
    SLIDE 19 — ESCENA 4 · GIROSCOPIO (intro)
@@ -722,16 +744,45 @@ body.edit-mode .slide.active [contenteditable="true"] {
 <main class="deck-stage" id="deckStage">
 <section class="slide active visible" id="s18" data-bg="light" data-eyebrow="Escena 3 · Acelerómetro" data-num="18" data-theme="light">
     <div class="slide-body">
-        <div class="h reveal">Caso real</div>
-        <h2 class="title reveal">Vibración de una caja de engranajes, y el teorema de Nyquist</h2>
-        <p class="body reveal">El mismo proyecto del aerogenerador capturó vibración entre 0.5 Hz y 20 kHz con un acelerómetro de tres ejes. Nyquist exige muestrear al menos al doble de la frecuencia más alta de interés.</p>
-        <div class="spec-row">
-            <div class="spec reveal">20 kHz de interés</div>
-            <div class="spec reveal">ADC de 16 bits</div>
-            <div class="spec reveal">200 kSPS</div>
+        <div class="left">
+            <div class="h reveal">Caso real</div>
+            <h2 class="title reveal">Vibración de una caja de engranajes, y el teorema de Nyquist</h2>
+            <p class="body reveal">En un aerogenerador que capturó vibración entre 0.5 Hz y 20 kHz con un acelerómetro de tres ejes. Nyquist exige muestrear al menos al doble de la frecuencia más alta de interés.</p>
+            <div class="spec-row">
+                <div class="spec reveal">20 kHz de interés</div>
+                <div class="spec reveal">ADC de 16 bits</div>
+                <div class="spec reveal">200 kSPS</div>
+            </div>
+            <p class="body reveal">Un ADC más lento no habría fallado de forma obvia: habría entregado un número, tranquilamente, pero ese número habría representado una vibración falsa, más baja de lo real. Ese fenómeno se llama <b>aliasing</b>.</p>
+            <div class="close reveal">Tercer sentido adquirido, con una advertencia: este sentido, solo, puede confundirse a sí mismo.</div>
         </div>
-        <p class="body reveal">Un ADC más lento no habría fallado de forma obvia: habría entregado un número, tranquilamente, pero ese número habría representado una vibración falsa, más baja de lo real. Ese fenómeno se llama <b>aliasing</b>.</p>
-        <div class="close reveal">Tercer sentido adquirido, con una advertencia: este sentido, solo, puede confundirse a sí mismo.</div>
+        <div class="right reveal">
+            <div class="sim-head">Simulador &middot; Teorema de Nyquist</div>
+            <div class="sim-control">
+                <div class="sim-control-label"><span>Frecuencia de la señal</span><span class="sim-value" id="s18-sigVal">4 Hz</span></div>
+                <input type="range" id="s18-sigFreq" class="sim-slider" min="1" max="20" step="1" value="4">
+            </div>
+            <div class="sim-control">
+                <div class="sim-control-label"><span>Frecuencia de muestreo</span><span class="sim-value" id="s18-sampVal">20 Hz</span></div>
+                <input type="range" id="s18-sampFreq" class="sim-slider" min="1" max="40" step="1" value="20">
+            </div>
+            <div class="sim-panel">
+                <div class="sim-panel-label">Señal original (continua)</div>
+                <svg id="s18-origWave" class="sim-wave" viewBox="0 0 640 72" preserveAspectRatio="none">
+                    <path class="orig-line" id="s18-origPath" />
+                </svg>
+            </div>
+            <div class="sim-panel">
+                <div class="sim-panel-label">Muestras &amp; reconstrucción (sin filtrado)</div>
+                <svg id="s18-sampWave" class="sim-wave" viewBox="0 0 640 72" preserveAspectRatio="none">
+                    <path class="ghost-line" id="s18-ghostPath" />
+                    <path class="samp-line" id="s18-sampPath" />
+                    <g id="s18-sampDots"></g>
+                </svg>
+            </div>
+            <div class="sim-status" id="s18-simStatus"></div>
+            <div class="sim-foot">No se aplica ningún filtrado adicional: los puntos muestreados se conectan directamente.</div>
+        </div>
     </div>
 </section>
 </main>
@@ -864,6 +915,77 @@ body.edit-mode .slide.active [contenteditable="true"] {
             distanceCm = Math.min(400, distanceCm + (10 + Math.floor(Math.random() * 15)));
             renderDistance();
         });
+    }
+
+    // Slide 18 — Nyquist sampling simulator (original wave vs. unfiltered reconstruction)
+    const sigSlider = document.getElementById('s18-sigFreq');
+    const sampSlider = document.getElementById('s18-sampFreq');
+    if (sigSlider && sampSlider) {
+        const sigVal = document.getElementById('s18-sigVal');
+        const sampVal = document.getElementById('s18-sampVal');
+        const origPath = document.getElementById('s18-origPath');
+        const ghostPath = document.getElementById('s18-ghostPath');
+        const sampPath = document.getElementById('s18-sampPath');
+        const sampDots = document.getElementById('s18-sampDots');
+        const status = document.getElementById('s18-simStatus');
+
+        const W = 640, H = 72, MID = H / 2, AMP = H / 2 - 8, DURATION = 1.2;
+        const NS = 'http://www.w3.org/2000/svg';
+
+        const wave = (freq, t) => MID - AMP * Math.sin(2 * Math.PI * freq * t);
+
+        const buildCurve = (freq) => {
+            const steps = 300;
+            let d = '';
+            for (let i = 0; i <= steps; i++) {
+                const t = (i / steps) * DURATION;
+                const x = (i / steps) * W;
+                const y = wave(freq, t);
+                d += (i === 0 ? 'M' : 'L') + x.toFixed(2) + ' ' + y.toFixed(2) + ' ';
+            }
+            return d;
+        };
+
+        const render = () => {
+            const sigFreq = Number(sigSlider.value);
+            const sampFreq = Number(sampSlider.value);
+            sigVal.textContent = `${sigFreq} Hz`;
+            sampVal.textContent = `${sampFreq} Hz`;
+
+            origPath.setAttribute('d', buildCurve(sigFreq));
+            ghostPath.setAttribute('d', buildCurve(sigFreq));
+
+            const sampleCount = Math.max(1, Math.floor(sampFreq * DURATION));
+            let sampD = '';
+            sampDots.innerHTML = '';
+            for (let k = 0; k <= sampleCount; k++) {
+                const t = k / sampFreq;
+                if (t > DURATION) break;
+                const x = (t / DURATION) * W;
+                const y = wave(sigFreq, t);
+                sampD += (k === 0 ? 'M' : 'L') + x.toFixed(2) + ' ' + y.toFixed(2) + ' ';
+                const dot = document.createElementNS(NS, 'circle');
+                dot.setAttribute('class', 'samp-dot');
+                dot.setAttribute('cx', x.toFixed(2));
+                dot.setAttribute('cy', y.toFixed(2));
+                dot.setAttribute('r', 3);
+                sampDots.appendChild(dot);
+            }
+            sampPath.setAttribute('d', sampD);
+
+            const nyquist = 2 * sigFreq;
+            if (sampFreq > nyquist) {
+                status.className = 'sim-status ok';
+                status.textContent = `La frecuencia de muestreo (${sampFreq} Hz) es mayor al doble de la señal (${nyquist} Hz). No hay aliasing.`;
+            } else {
+                status.className = 'sim-status alias';
+                status.textContent = `La frecuencia de muestreo (${sampFreq} Hz) es menor o igual al doble de la señal (${nyquist} Hz). Hay aliasing: la reconstrucción muestra una vibración más lenta de lo real.`;
+            }
+        };
+
+        sigSlider.addEventListener('input', render);
+        sampSlider.addEventListener('input', render);
+        render();
     }
 })();
 </script>
