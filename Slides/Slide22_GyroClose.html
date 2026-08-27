@@ -535,7 +535,14 @@ img, video, canvas, svg {
 #s22 .slide-body { position: relative; z-index: 10; height: 100%; padding: 165px 180px 150px; display: flex; flex-direction: column; justify-content: center; }
 #s22 .final { font-size: 66px; font-weight: 700; margin: 0 0 48px; color: var(--ink); }
 #s22 .prompt { font-size: 30px; color: var(--red); line-height: 1.6; max-width: 1230px; margin-bottom: 30px; font-weight: 500; }
-#s22 .answer { font-size: 24px; color: var(--dim); }
+#s22 .chain { display: flex; align-items: stretch; gap: 0; }
+#s22 .box { flex: 1; aspect-ratio: 1 / 1; border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 18px 15px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+#s22 .box .t { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); line-height: 1.35; }
+#s22 .box svg { color: var(--ink); flex-shrink: 0; }
+#s22 .box.accent { border-color: var(--red); background: rgba(193,2,48,0.05); }
+#s22 .box.accent .t { color: var(--red); }
+#s22 .box.accent svg { color: var(--red); }
+#s22 .link { width: 34px; display: flex; align-items: center; justify-content: center; color: var(--dashed); font-size: 20px; flex-shrink: 0; }
 
 /* ===========================================
    SLIDE 23 — INTERLUDIO (the one question)
@@ -724,7 +731,37 @@ body.edit-mode .slide.active [contenteditable="true"] {
     <div class="slide-body">
         <h2 class="final reveal">Cuarto sentido adquirido.</h2>
         <p class="prompt reveal">"Y ahora sí, entre los cuatro: fenómeno físico → transductor → señal → ¿y qué falta?"</p>
-        <div class="answer label reveal">(la clase completa: microcontrolador, interpretación)</div>
+        <div class="chain">
+            <div class="box reveal">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <div class="t">Fenómeno<br>físico</div>
+            </div>
+            <div class="link reveal">→</div>
+            <div class="box reveal">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="8" rx="4"></rect><circle cx="12" cy="10" r="3.2"></circle><circle cx="12" cy="10" r="1" fill="currentColor" stroke="none"></circle><path d="M9 14Q12 16.5 15 14"></path><path d="M7 17.5Q12 20.5 17 17.5"></path><path d="M5 21Q12 24 19 21"></path></svg>
+                <div class="t">Sensor<br>(transductor)</div>
+            </div>
+            <div class="link reveal">→</div>
+            <div class="box reveal">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12C2 5 7 5 8 12C9 19 15 19 16 12C17 5 22 5 23 12"></path></svg>
+                <div class="t">Señal<br>eléctrica cruda</div>
+            </div>
+            <div class="link reveal">→</div>
+            <div class="box reveal">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"><polyline points="1,12 4,12 4,4 8,4 8,12 12,12 12,20 16,20 16,12 20,12 20,4 23,4 23,12"></polyline></svg>
+                <div class="t">(Acondiciona-<br>miento)</div>
+            </div>
+            <div class="link reveal">→</div>
+            <div class="box accent reveal">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+                <div class="t">Microcon-<br>trolador</div>
+            </div>
+            <div class="link reveal">→</div>
+            <div class="box accent reveal">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                <div class="t">Interpre-<br>tación</div>
+            </div>
+        </div>
     </div>
 </section>
 </main>

@@ -501,18 +501,8 @@ img, video, canvas, svg {
 /* ===========================================
    SLIDE 20 — GYRO SIGNAL (Coriolis)
    =========================================== */
-#s20 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; gap: 96px; align-items: center; }
-#s20 .left { flex: 1.15; }
-#s20 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 24px; }
-#s20 .title { font-size: 45px; font-weight: 700; margin: 0 0 30px; color: var(--ink); }
-#s20 .body { font-size: 26px; line-height: 1.6; color: var(--ink-soft); max-width: 840px; margin-bottom: 42px; }
-#s20 .body b { color: var(--ink); }
-#s20 .apps { display: flex; flex-direction: column; gap: 15px; }
-#s20 .app { font-size: 23px; color: var(--ink-soft); }
-#s20 .sig-label { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; color: var(--dim); text-transform: uppercase; margin-bottom: 12px; }
-#s20 .sig-value { font-size: 36px; color: var(--red); font-weight: 700; margin-bottom: 21px; }
-#s20 .sig-note { font-size: 21px; color: var(--dim); line-height: 1.5; }
-#s20 .right { flex: 1.35; height: 620px; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 36px 39px; display: flex; align-items: center; }
+#s20 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; align-items: center; justify-content: center; }
+#s20 .right { width: 100%; max-width: 1320px; height: 620px; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 36px 39px; display: flex; align-items: center; }
 
 /* --- gyro 3D orientation demo --- */
 #s20 .gyro-demo { display: flex; gap: 27px; align-items: center; width: 100%; height: 100%; }
@@ -757,16 +747,6 @@ body.edit-mode .slide.active [contenteditable="true"] {
 <main class="deck-stage" id="deckStage">
 <section class="slide active visible" id="s20" data-bg="light" data-eyebrow="Escena 4 · Giroscopio" data-num="20" data-theme="light">
     <div class="slide-body">
-        <div class="left">
-            <div class="h reveal">Principio físico</div>
-            <h2 class="title reveal">La fuerza de Coriolis</h2>
-            <p class="body reveal">Adentro hay una masa que vibra constantemente en una dirección fija. Al rotar el sensor, aparece una fuerza perpendicular a esa vibración (la misma que curva las corrientes oceánicas). Ese empujón lateral se detecta como cambio de capacitancia y se convierte en <b>grados por segundo</b>.</p>
-            <div class="apps">
-                <div class="app reveal">· Estabilización de imagen en cámaras</div>
-                <div class="app reveal">· Control de actitud de drones</div>
-                <div class="app reveal">· Mandos de videojuegos</div>
-            </div>
-        </div>
         <div class="right reveal">
             <div class="gyro-demo">
                 <div class="gyro-controls">
@@ -964,7 +944,7 @@ body.edit-mode .slide.active [contenteditable="true"] {
         // the delta around the axis in the CURRENT body frame — the same idea as a
         // real gyroscope integrating angular rate into orientation over time.
         let orientation = new DOMMatrix();
-        let last = { pitch: Number(gyroPitch.value), roll: Number(gyroRoll.value), yaw: Number(gyroYaw.value) };
+        let last = { pitch: 0, roll: 0, yaw: 0 };
 
         const renderGyro = () => {
             const pitch = Number(gyroPitch.value);
