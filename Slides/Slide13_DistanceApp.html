@@ -158,7 +158,7 @@ img, video, canvas, svg {
     position: absolute; bottom: 48px; right: 72px;
     display: flex; align-items: center; justify-content: center;
 }
-.chrome-logo img { display: block; height: 60px; width: auto; }
+.chrome-logo img { display: block; height: 120px; width: auto; }
 .chrome-logo-plate { background: #ffffff; padding: 15px 21px; }
 
 /* ===========================================
@@ -415,11 +415,16 @@ img, video, canvas, svg {
    SLIDE 13 — DISTANCE · APPLICATION + CASE
    =========================================== */
 #s13 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
-#s13 .row { display: flex; gap: 84px; flex: 1; }
-#s13 .col { flex: 1; }
+#s13 .row { display: flex; gap: 84px; flex: 1; min-height: 0; }
+#s13 .col { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; min-height: 0; }
 #s13 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 27px; }
-#s13 .apps { display: flex; flex-direction: column; gap: 21px; }
-#s13 .app { font-size: 27px; color: var(--ink); padding-bottom: 21px; border-bottom: 1px solid var(--line); }
+#s13 .apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+#s13 .app { font-size: 23px; color: var(--ink); line-height: 1.4; text-align: center; border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 30px 24px; }
+#s13 .lidar-gallery { display: grid; grid-template-columns: repeat(4, 240px); gap: 24px; justify-content: space-between; }
+#s13 .lidar-gallery .img-box { position: relative; width: 240px; height: 240px; background: #ffffff; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+#s13 .lidar-gallery .img-box img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#s13 .lidar-gallery .img-box .x-mark { position: absolute; top: 9px; right: 9px; width: 30px; height: 30px; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+#s13 .lidar-gallery .img-box .x-mark svg { color: var(--red); }
 #s13 .case { border: 1px solid var(--line); background: var(--panel); border-radius: 15px; padding: 39px 42px; }
 #s13 .case .h { color: var(--red); }
 #s13 .case-title { font-size: 29px; font-weight: 700; margin: 0 0 18px; color: var(--ink); }
@@ -724,19 +729,20 @@ body.edit-mode .slide.active [contenteditable="true"] {
     <div class="slide-body">
         <div class="row">
             <div class="col">
-                <div class="h reveal">Aplicación real</div>
-                <div class="apps">
-                    <div class="app reveal">Sensores de estacionamiento</div>
-                    <div class="app reveal">Evasión de obstáculos en robótica</div>
-                    <div class="app reveal">Medición de nivel de líquidos</div>
-                    <div class="app reveal">Grifos automáticos</div>
+                <div class="apps-section">
+                    <div class="h reveal">Aplicación real</div>
+                    <div class="apps">
+                        <div class="app reveal">Sensores de estacionamiento</div>
+                        <div class="app reveal">Evasión de obstáculos en robótica</div>
+                        <div class="app reveal">Medición de nivel de líquidos</div>
+                        <div class="app reveal">Grifos automáticos</div>
+                    </div>
                 </div>
-            </div>
-            <div class="col">
-                <div class="case reveal">
-                    <div class="h">Caso real</div>
-                    <div class="case-title">Monitoreo de una caja de engranajes de aerogenerador</div>
-                    <div class="case-body">Elegir entre los ADC <b>AD7606</b> y <b>AD7771</b> para distintos grupos de canales de sensores, según qué tan rápido y qué tan preciso necesitaba ser cada canal. Elegir un sensor de distancia para un proyecto de clase es la misma pregunta, en miniatura: precisión, costo, o condiciones ambientales específicas.</div>
+                <div class="lidar-gallery">
+                    <div class="img-box reveal"><img src="img/s13lidar1.png" alt="Simulación de detección LiDAR: peatón, ciclista y vehículo identificados por cajas delimitadoras"></div>
+                    <div class="img-box reveal"><img src="img/s13lidar2.jpg" alt="Unidad LiDAR montada en el techo de un vehículo autónomo Waymo"></div>
+                    <div class="img-box reveal"><img src="img/s13lidar3.png" alt="Robot aspiradora con LiDAR mapeando una habitación mediante líneas láser"></div>
+                    <div class="img-box reveal"><img src="img/s13lidar4.jpeg" alt="Vista desde un vehículo autónomo detectando y siguiendo otros autos en la carretera"><span class="x-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></span></div>
                 </div>
             </div>
         </div>

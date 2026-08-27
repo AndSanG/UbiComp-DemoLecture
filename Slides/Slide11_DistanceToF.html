@@ -158,7 +158,7 @@ img, video, canvas, svg {
     position: absolute; bottom: 48px; right: 72px;
     display: flex; align-items: center; justify-content: center;
 }
-.chrome-logo img { display: block; height: 60px; width: auto; }
+.chrome-logo img { display: block; height: 120px; width: auto; }
 .chrome-logo-plate { background: #ffffff; padding: 15px 21px; }
 
 /* ===========================================
@@ -344,11 +344,11 @@ img, video, canvas, svg {
 #s11 .slide-body { position: relative; z-index: 10; height: 100%; padding: 144px 144px 150px; display: flex; flex-direction: column; }
 #s11 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 24px; }
 #s11 .title { font-size: 48px; font-weight: 700; margin: 0 0 33px; max-width: 1230px; }
-#s11 .body { font-size: 27px; line-height: 1.6; color: var(--ink-soft); max-width: 1140px; margin-bottom: 30px; }
-#s11 .code { background: var(--dark-bg); color: var(--red); border-radius: 9px; padding: 21px 27px; font-family: 'IBM Plex Mono', monospace; font-size: 24px; margin-bottom: 42px; display: inline-block; }
-#s11 .row { display: flex; gap: 84px; align-items: flex-start; margin-bottom: 30px; }
-#s11 .left { flex: 1.3; }
-#s11 .right { flex: 1; }
+#s11 .body { font-size: 25px; line-height: 1.5; color: var(--ink-soft); margin-bottom: 21px; }
+#s11 .code { background: var(--dark-bg); color: var(--red); border-radius: 9px; padding: 21px 27px; font-family: 'IBM Plex Mono', monospace; font-size: 22px; margin-bottom: 24px; display: inline-block; }
+#s11 .row { display: flex; gap: 84px; align-items: stretch; flex: 1; margin-bottom: 24px; }
+#s11 .left { flex: 1.3; display: flex; flex-direction: column; }
+#s11 .right { flex: 1; display: flex; align-items: center; }
 #s11 .scale { margin-top: auto; border-top: 1px solid var(--line); padding-top: 42px; display: flex; gap: 36px; align-items: center; }
 #s11 .scale-tag { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.04em; color: var(--red); border: 1px solid var(--red-border-strong); border-radius: 30px; padding: 12px 24px; flex-shrink: 0; text-transform: uppercase; }
 #s11 .scale-body { font-size: 26px; line-height: 1.55; color: var(--ink); }
@@ -360,6 +360,10 @@ img, video, canvas, svg {
    and watch the echo wave + live cm readout
    =========================================== */
 #s11 .sim {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     margin-bottom: 0;
     border: 1px solid var(--line);
     background: var(--panel);
@@ -412,6 +416,11 @@ img, video, canvas, svg {
 #s11 .sim-object.hint { animation: simObjectHint 1.3s ease-in-out infinite; }
 #s11 .sim-stage.dragging .sim-object { animation: none; }
 #s11 .term {
+    width: 480px;
+    height: 300px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
     margin-bottom: 0;
     background: #0c0c0d;
     border: 1px solid var(--dark-line);
@@ -419,9 +428,10 @@ img, video, canvas, svg {
     padding: 21px 24px;
     box-shadow: 0 24px 48px -24px rgba(0,0,0,0.35);
 }
-#s11 .term-head { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.05em; color: rgba(255,255,255,0.45); margin-bottom: 12px; text-transform: uppercase; display: flex; align-items: center; }
+#s11 .term-head { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.05em; color: rgba(255,255,255,0.45); margin-bottom: 12px; text-transform: uppercase; display: flex; align-items: center; flex-shrink: 0; }
 #s11 #distLog {
-    max-height: 126px;
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
     display: flex;
     flex-direction: column;

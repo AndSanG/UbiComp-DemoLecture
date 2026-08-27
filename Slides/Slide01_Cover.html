@@ -158,7 +158,7 @@ img, video, canvas, svg {
     position: absolute; bottom: 48px; right: 72px;
     display: flex; align-items: center; justify-content: center;
 }
-.chrome-logo img { display: block; height: 60px; width: auto; }
+.chrome-logo img { display: block; height: 120px; width: auto; }
 .chrome-logo-plate { background: #ffffff; padding: 15px 21px; }
 
 /* ===========================================
@@ -776,9 +776,7 @@ body.edit-mode .slide.active [contenteditable="true"] {
             <div class="chrome-num" style="color:${dimColor}">${num} / 26</div>
             <div class="chrome-footer" style="color:${dimColor}">UNIDAD 2 &middot; COMPUTACI&Oacute;N UBICUA &middot; ISWZ2401</div>
             <div class="chrome-logo">
-                ${isDark
-                    ? '<div class="chrome-logo-plate"><img src="LogoUDLA.png" alt="UDLA"></div>'
-                    : '<img src="LogoUDLA.png" alt="UDLA">'}
+                <img src="LogoUDLA_White.png" alt="UDLA">
             </div>
         `;
         slide.appendChild(chrome);
