@@ -402,18 +402,23 @@ img, video, canvas, svg {
    SLIDE 12 — DISTANCE · TRIANGULATION (key moment)
    =========================================== */
 #s12 .slide-body { position: relative; z-index: 10; height: 100%; padding: 135px 144px 150px; display: flex; flex-direction: column; }
-#s12 .row { display: flex; gap: 72px; flex: 1; }
-#s12 .left { flex: 1.2; display: flex; flex-direction: column; }
+#s12 .row { display: flex; gap: 72px; flex: 1; min-height: 0; }
+#s12 .left { flex: 0 0 50%; display: flex; flex-direction: column; min-height: 0; }
 #s12 .key-tag { display: inline-flex; align-items: center; gap: 12px; font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); border: 1px solid rgba(193,2,48,0.5); background: rgba(193,2,48,0.06); border-radius: 30px; padding: 12px 24px; margin-bottom: 36px; width: fit-content; }
 #s12 .h { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin-bottom: 21px; }
 #s12 .title { font-size: 45px; font-weight: 700; margin: 0 0 27px; max-width: 1230px; }
-#s12 .body { font-size: 26px; line-height: 1.6; color: var(--ink-soft); max-width: 1140px; margin-bottom: 54px; }
-#s12 .insight { border-radius: 15px; padding: 45px 51px; margin-top: auto; background: var(--dark-bg); color: #ffffff; border-top: 6px solid var(--red); }
-#s12 .insight-quote { font-size: 35px; line-height: 1.5; font-weight: 600; margin-bottom: 21px; }
-#s12 .pins { display: flex; gap: 36px; margin-top: 24px; }
-#s12 .pin { flex: 1; font-size: 21px; color: rgba(255,255,255,0.85); border-left: 3px solid var(--red); padding-left: 21px; line-height: 1.5; }
-#s12 .right { flex: 1; display: flex; align-items: center; justify-content: center; }
-#s12 .right img { width: 100%; height: auto; max-height: 100%; object-fit: contain; border-radius: 12px; border: 1px solid var(--line); background: #ffffff; }
+#s12 .body { font-size: 26px; line-height: 1.6; color: var(--ink-soft); max-width: 1140px; margin-bottom: 30px; }
+#s12 .scale { display: flex; align-items: center; gap: 30px; border-top: 1px solid var(--line); padding-top: 27px; margin-bottom: 30px; }
+#s12 .scale-tag { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 19px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); border: 1px solid var(--red-border-strong); border-radius: 30px; padding: 10px 21px; flex-shrink: 0; }
+#s12 .scale-body { font-size: 22px; line-height: 1.5; color: var(--ink-soft); }
+#s12 .scale-body b { color: var(--ink); }
+#s12 .insight { border-radius: 15px; padding: 33px 36px; background: var(--dark-bg); color: #ffffff; border-top: 6px solid var(--red); }
+#s12 .insight-quote { font-size: 26px; line-height: 1.45; font-weight: 600; margin-bottom: 18px; }
+#s12 .pins { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+#s12 .pin { font-size: 19px; color: rgba(255,255,255,0.85); border-left: 3px solid var(--red); padding-left: 18px; line-height: 1.5; }
+#s12 .right { flex: 1; display: flex; flex-direction: column; gap: 27px; min-height: 0; }
+#s12 .diagram { flex: 1; min-height: 0; display: flex; }
+#s12 .diagram img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; border: 1px solid var(--line); background: #ffffff; }
 
 /* ===========================================
    SLIDE 13 — DISTANCE · APPLICATION + CASE
@@ -728,20 +733,23 @@ body.edit-mode .slide.active [contenteditable="true"] {
     <div class="slide-body">
         <div class="row">
             <div class="left">
-                <div class="key-tag reveal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"></path></svg> Momento clave de la sesión</div>
                 <div class="h reveal">Principio 2 · triangulación óptica (Sharp GP2Y0E03)</div>
                 <h2 class="title reveal">Un ángulo, no un cronómetro</h2>
                 <p class="body reveal">Se emite un haz infrarrojo en un ángulo fijo, y es el ángulo con el que ese haz rebota sobre un detector interno lo que codifica la distancia. Ningún tiempo se mide en este principio.</p>
-                <div class="insight reveal">
-                    <div class="insight-quote">El mismo sensor entrega el mismo dato, al mismo tiempo, de dos formas distintas.</div>
-                    <div class="pins">
-                        <div class="pin">Un pin: voltaje analógico continuo</div>
-                        <div class="pin">Otro pin: la misma medición, digitalizada por I2C</div>
-                    </div>
+
+                <div class="scale reveal">
+                    <div class="scale-tag">Escalando la idea</div>
+                    <div class="scale-body">El mismo principio aplicado a varios haces a la vez, es <b>LiDAR</b>: lo que usa un carro autónomo para construir un mapa de su entorno.</div>
+                </div>
+                <div class="scale reveal">
+                    <div class="scale-tag">Un chip dos salidas</div>
+                    <div class="scale-body">Salidas analogica y Digital. Señal analogica cruda usando un pin analogico y digitalizada por pines de comunicación serial I2C</div>
                 </div>
             </div>
             <div class="right reveal">
-                <img src="img/s12optico.webp" alt="Diagrama de triangulación óptica: LED IR y detector sensible a la posición, con distancia mínima y máxima marcadas">
+                <div class="diagram">
+                    <img src="img/s12optico.webp" alt="Diagrama de triangulación óptica: LED IR y detector sensible a la posición, con distancia mínima y máxima marcadas">
+                </div>
             </div>
         </div>
     </div>
