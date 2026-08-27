@@ -509,6 +509,9 @@ img, video, canvas, svg {
 #s20 .body b { color: var(--ink); }
 #s20 .apps { display: flex; flex-direction: column; gap: 15px; }
 #s20 .app { font-size: 23px; color: var(--ink-soft); }
+#s20 .sig-label { font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.04em; color: var(--dim); text-transform: uppercase; margin-bottom: 12px; }
+#s20 .sig-value { font-size: 36px; color: var(--red); font-weight: 700; margin-bottom: 21px; }
+#s20 .sig-note { font-size: 21px; color: var(--dim); line-height: 1.5; }
 #s20 .right { flex: 1.35; height: 620px; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 36px 39px; display: flex; align-items: center; }
 
 /* --- gyro 3D orientation demo --- */
@@ -520,14 +523,15 @@ img, video, canvas, svg {
 #s20 .gyro-slider .val { font-family: 'IBM Plex Mono', monospace; font-size: 17px; font-weight: 700; color: var(--red); min-width: 48px; text-align: right; }
 #s20 .gyro-slider input[type="range"] { width: 100%; accent-color: var(--red); cursor: pointer; }
 #s20 .gyro-reset-btn { margin-top: 6px; width: 100%; }
-#s20 .gyro-viewport { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; background: var(--dark-bg); border-radius: 9px; perspective: 900px; }
+#s20 .gyro-viewport { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; background: var(--dark-bg); border-radius: 9px; perspective: 900px; cursor: grab; touch-action: none; user-select: none; }
+#s20 .gyro-viewport.is-dragging { cursor: grabbing; }
 #s20 .gyro-cube { position: relative; width: 150px; height: 150px; transform-style: preserve-3d; transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
 #s20 .gyro-cube.gyro-animate { transition: transform 0.4s var(--ease-out-expo); }
 #s20 .gyro-face { position: absolute; width: 150px; height: 150px; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Semi Condensed', system-ui, sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.05em; color: #ffffff; border: 1px solid rgba(255,255,255,0.4); }
 #s20 .gyro-face.front  { background: rgba(193,2,48,0.55); transform: translateZ(75px); }
 #s20 .gyro-face.back   { background: rgba(59,130,246,0.5); transform: rotateY(180deg) translateZ(75px); }
-#s20 .gyro-face.right  { background: rgba(245,158,11,0.55); transform: rotateY(90deg) translateZ(75px); }
-#s20 .gyro-face.left   { background: rgba(168,85,247,0.55); transform: rotateY(-90deg) translateZ(75px); }
+#s20 .gyro-face.left  { background: rgba(168,85,247,0.55); transform: rotateY(90deg) translateZ(75px); }
+#s20 .gyro-face.right   { background: rgba(245,158,11,0.55); transform: rotateY(-90deg) translateZ(75px); }
 #s20 .gyro-face.top    { background: rgba(34,197,94,0.55); transform: rotateX(90deg) translateZ(75px); }
 #s20 .gyro-face.bottom { background: rgba(148,163,184,0.55); transform: rotateX(-90deg) translateZ(75px); }
 
@@ -537,11 +541,12 @@ img, video, canvas, svg {
 #s20 .axis { position: absolute; top: -1.5px; left: 0; width: 100px; height: 3px; background: var(--ac); transform-origin: 0 50%; }
 #s20 .axis::after { content: ''; position: absolute; right: -8px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ac); }
 #s20 .axis .axis-label { position: absolute; right: -26px; top: 50%; transform: translateY(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 700; color: var(--ac); white-space: nowrap; }
-#s20 .axis-x { --ac: #FF5C7A; }
-#s20 .axis-y { --ac: #22c55e; transform: rotate(-90deg); }
-#s20 .axis-y .axis-label { transform: translateY(-50%) rotate(90deg); }
-#s20 .axis-z { --ac: #60a5fa; transform: rotateY(-90deg); }
-#s20 .axis-z .axis-label { transform: translateY(-50%) rotateY(90deg); }
+/* X = front (roll axis), Y = right (pitch axis), Z = down (yaw axis) — aerospace/AHRS convention */
+#s20 .axis-x { --ac: #FF5C7A; transform: rotateY(-90deg); }
+#s20 .axis-x .axis-label { transform: translateY(-50%) rotateY(90deg); }
+#s20 .axis-y { --ac: #22c55e; transform: rotate(180deg);}
+#s20 .axis-z { --ac: #60a5fa; transform: rotate(90deg); }
+#s20 .axis-z .axis-label { transform: translateY(-50%) rotate(-90deg); }
 
 /* ===========================================
    SLIDE 21 — GYRO CLIFFHANGER (drift)
@@ -769,28 +774,28 @@ body.edit-mode .slide.active [contenteditable="true"] {
                 <div class="gyro-controls">
                     <div class="gyro-slider">
                         <div class="row">
-                            <span class="axis-label">Pitch (X)</span>
-                            <span class="val" id="gyroPitchVal">0°</span>
+                            <span class="axis-label">Pitch (Y)</span>
+                            <span class="val" id="gyroPitchVal">-20°</span>
                         </div>
-                        <input type="range" id="gyroPitch" min="-180" max="180" step="1" value="0">
+                        <input type="range" id="gyroPitch" min="-180" max="180" step="1" value="-20">
                     </div>
                     <div class="gyro-slider">
                         <div class="row">
-                            <span class="axis-label">Roll (Z)</span>
-                            <span class="val" id="gyroRollVal">0°</span>
+                            <span class="axis-label">Roll (X)</span>
+                            <span class="val" id="gyroRollVal">15°</span>
                         </div>
-                        <input type="range" id="gyroRoll" min="-180" max="180" step="1" value="0">
+                        <input type="range" id="gyroRoll" min="-180" max="180" step="1" value="15">
                     </div>
                     <div class="gyro-slider">
                         <div class="row">
-                            <span class="axis-label">Yaw (Y)</span>
-                            <span class="val" id="gyroYawVal">0°</span>
+                            <span class="axis-label">Yaw (Z)</span>
+                            <span class="val" id="gyroYawVal">-35°</span>
                         </div>
-                        <input type="range" id="gyroYaw" min="-180" max="180" step="1" value="0">
+                        <input type="range" id="gyroYaw" min="-180" max="180" step="1" value="-35">
                     </div>
                     <button class="demo-btn gyro-reset-btn" id="gyroResetBtn">Reset Orientation</button>
                 </div>
-                <div class="gyro-viewport">
+                <div class="gyro-viewport" id="gyroViewport">
                     <div class="gyro-cube" id="gyroCube">
                         <div class="gyro-face front">FRONT</div>
                         <div class="gyro-face back">BACK</div>
@@ -974,6 +979,35 @@ body.edit-mode .slide.active [contenteditable="true"] {
                 setTimeout(() => gyroCube.classList.remove('gyro-animate'), 400);
             });
         }
+
+        // Swipe left/right on the viewport also drives Y (Pitch) — a touch-friendly
+        // alternative to the slider, same instant, no-lag update.
+        const gyroViewport = document.getElementById('gyroViewport');
+        if (gyroViewport) {
+            const DEG_PER_PX = 0.5;
+            let dragging = false;
+            let dragStartX = 0;
+            let dragStartPitch = 0;
+            gyroViewport.addEventListener('pointerdown', (e) => {
+                dragging = true;
+                dragStartX = e.clientX;
+                dragStartPitch = Number(gyroPitch.value);
+                gyroViewport.setPointerCapture(e.pointerId);
+                gyroViewport.classList.add('is-dragging');
+            });
+            gyroViewport.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                const deltaX = e.clientX - dragStartX;
+                const next = Math.max(-180, Math.min(180, dragStartPitch + deltaX * DEG_PER_PX));
+                gyroPitch.value = next;
+                renderGyro();
+            });
+            const endDrag = () => { dragging = false; gyroViewport.classList.remove('is-dragging'); };
+            gyroViewport.addEventListener('pointerup', endDrag);
+            gyroViewport.addEventListener('pointercancel', endDrag);
+            gyroViewport.addEventListener('pointerleave', endDrag);
+        }
+
         renderGyro();
     }
 })();
