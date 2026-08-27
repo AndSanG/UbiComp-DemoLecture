@@ -864,7 +864,24 @@ img, video, canvas, svg {
 .deck-controls button:hover { background: rgba(255,255,255,0.14); }
 .deck-controls button:disabled { opacity: 0.3; cursor: default; }
 .deck-controls button:disabled:hover { background: transparent; }
-.deck-counter { font-size: 15px; letter-spacing: 0.04em; min-width: 58px; text-align: center; }
+.deck-counter { font-size: 15px; letter-spacing: 0.04em; min-width: 58px; text-align: center; cursor: pointer; }
+.deck-counter:hover { opacity: 0.75; }
+.deck-counter-input {
+    display: none;
+    width: 58px;
+    font: inherit;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-align: center;
+    color: #fff;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 999px;
+    padding: 3px 4px;
+}
+.deck-counter-input.active { display: inline-block; }
+.deck-counter-input::-webkit-inner-spin-button,
+.deck-counter-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .deck-progress {
     position: fixed;
     left: 0; right: 0; bottom: 0;
@@ -1748,7 +1765,9 @@ body.edit-mode .slide.active [contenteditable="true"] {
     <button id="prevBtn" title="Anterior (←)" aria-label="Diapositiva anterior">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
     </button>
-    <span class="deck-counter" id="deckCounter">1 / 27</span>
+    <span class="deck-counter" id="deckCounter" title="Clic para saltar a una diapositiva">1 / 27</span>
+    <input type="number" class="deck-counter-input" id="deckCounterInput" inputmode="numeric" aria-label="Saltar a diapositiva">
+
     <button id="nextBtn" title="Siguiente (→)" aria-label="Siguiente diapositiva">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
     </button>
@@ -1810,6 +1829,7 @@ class SlidePresentation {
         this.currentSlide = 0;
         this.stage = document.getElementById('deckStage');
         this.counter = document.getElementById('deckCounter');
+        this.counterInput = document.getElementById('deckCounterInput');
         this.progressFill = document.getElementById('deckProgressFill');
         this.prevBtn = document.getElementById('prevBtn');
         this.nextBtn = document.getElementById('nextBtn');
@@ -1818,6 +1838,7 @@ class SlidePresentation {
         this.setupKeyboardNav();
         this.setupTouchNav();
         this.setupButtons();
+        this.setupCounterJump();
 
         let startSlide = 0;
         try {
@@ -1877,6 +1898,47 @@ class SlidePresentation {
     setupButtons() {
         this.prevBtn.addEventListener('click', () => this.prev());
         this.nextBtn.addEventListener('click', () => this.next());
+    }
+
+    setupCounterJump() {
+        let canceling = false;
+
+        const showInput = () => {
+            this.counterInput.min = 1;
+            this.counterInput.max = this.total;
+            this.counterInput.value = this.currentSlide + 1;
+            this.counter.style.display = 'none';
+            this.counterInput.classList.add('active');
+            this.counterInput.focus();
+            this.counterInput.select();
+        };
+
+        const hideInput = () => {
+            this.counterInput.classList.remove('active');
+            this.counter.style.display = '';
+        };
+
+        this.counter.addEventListener('click', showInput);
+
+        this.counterInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                this.counterInput.blur();
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                canceling = true;
+                this.counterInput.blur();
+            }
+        });
+
+        this.counterInput.addEventListener('blur', () => {
+            if (!canceling) {
+                const val = parseInt(this.counterInput.value, 10);
+                if (!isNaN(val)) this.showSlide(val - 1);
+            }
+            canceling = false;
+            hideInput();
+        });
     }
 
     next() { this.showSlide(this.currentSlide + 1); }

@@ -6,10 +6,14 @@ Cubre cuatro sensores sobre un Arduino Nano 33 IoT: un módulo touch capacitivo 
 
 ## Contenido
 
-- [`Lecture.md`](Lecture.md): el material de la clase en sí (principios físicos, tipos de señal, aplicaciones reales, limitaciones).
-- [`Practice/Practice.md`](Practice/Practice.md): instructivo de la práctica de laboratorio, con cableado, código y verificación de comprensión por sensor.
-- `Practice/Practice_Touch/`, `Practice/Practice_Distancia/`, `Practice/Practice_Distancia_Analogica/`, `Practice/Practice_IMU/`: los cuatro sketches de Arduino, cada uno en su propia carpeta (uno por sensor).
-- [`Test.md`](Test.md): plan de evaluación en tres niveles (diagnóstica, formativa, sumativa).
+- [`Lecture.md`](Lecture.md) / [`Lecture.pdf`](Lecture.pdf): el material de la clase en sí (principios físicos, tipos de señal, aplicaciones reales, limitaciones).
+- [`Practice/Practice.md`](Practice/Practice.md) / [`Practice/Practice.pdf`](Practice/Practice.pdf): instructivo de la práctica de laboratorio, con cableado, código y verificación de comprensión por sensor.
+- `Practice/Practice_Touch/`, `Practice/Practice_Distancia/`, `Practice/Practice_IMU/`: los sketches de Arduino, cada uno en su propia carpeta (uno por sensor).
+- [`Test.md`](Test.md) / [`Test.pdf`](Test.pdf): plan de evaluación en tres niveles (diagnóstica, formativa, sumativa).
+- [`Slides/`](Slides/): el mazo de diapositivas de la clase, en HTML/CSS/JS.
+  - [`Slides/storytelling-sensores-live.html`](Slides/storytelling-sensores-live.html): el mazo completo (27 diapositivas) usado en vivo, con navegación y animaciones integradas.
+  - `Slides/Slide01_Cover.html` … `Slides/Slide26_Table.html`: las mismas diapositivas como documentos HTML independientes, sincronizados con el mazo en vivo.
+  - `Slides/img/`, `Slides/LogoUDLA.png`, `Slides/LogoUDLA_White.png`: recursos visuales usados por las diapositivas.
 
 ## Requisitos de hardware
 
